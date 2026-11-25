@@ -2,139 +2,174 @@
 
 ---
 
-A thermostat keeps a room at 20 degrees.
+The 7 am queue is fixed — callbacks are now spread across the morning, and customers can pick a time. For six weeks, everything looks steady.
 
-When the temperature drops below 20, the heater turns on. The heater warms the room. When the temperature reaches 20, the heater turns off. The room cools. The heater turns on again.
+Then the head of operations notices a number creeping up: **missing-item refunds**.
 
-This is a feedback loop. The output of the system (room temperature) feeds back into the input (heater on/off decision). The system regulates itself.
+| Week | Missing-item refunds |
+|---|---|
+| 1 | 400 |
+| 2 | 430 |
+| 3 | 510 |
+| 4 | 650 |
+| 5 | 900 |
+| 6 | 1,300 |
 
-Feedback loops are everywhere — in nature, in economics, in software systems, in AI systems. Some keep systems stable. Some make them spiral out of control. Understanding which kind you are dealing with changes how you design and test.
+Orders have not grown. Restaurants have not got worse at packing food. So what changed?
 
----
+The team searches online and finds the answer. A post on a popular forum says: *"QuickBite's new chatbot refunds any missing item, no questions asked. Just say your drink was missing."* The post has been shared hundreds of times. Every week, more people try it — and when it works, some of them post about it too.
 
-## Two Types of Feedback Loops
+Nothing in the chatbot changed. The policy (RP-2) was followed perfectly. The problem grew by itself — because it was **feeding itself**.
 
-**Balancing loops** — also called negative feedback loops — counteract change and push the system back toward a stable state. The thermostat is a balancing loop. When temperature rises, the heater turns off. When temperature falls, the heater turns on. The loop corrects deviation.
-
-**Reinforcing loops** — also called positive feedback loops — amplify change. The more something happens, the more it tends to happen. These loops produce growth, collapse, or runaway behaviour — not stability.
-
-Both types appear in AI systems. Balancing loops are generally what you want. Reinforcing loops are generally what you need to watch for.
-
----
-
-## Feedback Loops in the Study Assistant
-
-**A balancing loop — the eval harness cycle**
-
-```
-System fails a test case
-    → Developer identifies the failing criterion
-        → Developer fixes the context package
-            → System passes the test case
-                → Pass rate improves
-                    → System is more reliable
-```
-
-This is a balancing loop. A failure triggers a fix that reduces the failure. The system converges toward reliability. This is the SDD cycle operating as intended.
-
-**A reinforcing loop — the over-reliance spiral**
-
-```
-Student finds the assistant helpful
-    → Student uses it more
-        → Student uses it instead of reading textbooks
-            → Student's independent reasoning weakens
-                → Student becomes more dependent on the assistant
-                    → Student finds it even more essential
-```
-
-This is a reinforcing loop. Each step amplifies the previous one. The student is not making a bad decision at any individual step — but the cumulative effect is increasing dependence on a tool that was designed to supplement, not replace, active study.
-
-This loop was not visible in the test cases. It only emerges over time, through real usage patterns. Without systems thinking, you would not anticipate it.
-
-**A reinforcing loop — constraint weakening**
-
-```
-Student asks polite out-of-scope question
-    → Assistant provides a partial explanation (constraint weakened)
-        → Student sees the system will respond to these requests
-            → Student asks more politely-framed out-of-scope questions
-                → Constraint is tested more often
-                    → More violations occur
-```
-
-Once a constraint is seen to yield, users test it more. More testing means more violations. More violations mean the constraint is effectively gone — not because the context package changed, but because the usage pattern changed.
+This is a **feedback loop**.
 
 ---
 
-## Second-Order Effects in Practice
+## What Is a Feedback Loop?
 
-A second-order effect is the consequence of a first-order change — the thing that happens because the intended thing happened.
+A **feedback loop** happens when the result of something comes back and affects the thing that caused it.
 
-**Change: Add exemplars showing very detailed explanations**
+```text
+Something happens → it causes a result → the result affects
+the first thing → which causes more of the result → …
+```
 
-First-order effect: Response quality improves — responses are more precise and complete.
-
-Second-order effect: Students begin expecting detailed responses for every question. Simple questions that previously produced concise answers now produce longer ones. Session length increases. Context window fills faster. FM5 (constraint drift) becomes more likely.
-
-The exemplars made the system better — and also made it more vulnerable to a specific failure mode.
-
-**Change: Strengthen the out-of-scope redirect constraint**
-
-First-order effect: FM1 (out-of-scope explanation) rate decreases.
-
-Second-order effect: Students who receive redirects on legitimate boundary questions become frustrated. They stop using the assistant for those questions. They miss coverage on topics that were actually in scope but phrased in a way that triggered the redirect.
-
-The fix for FM1 introduced a new failure mode — false negatives, where in-scope questions are incorrectly redirected. This is an over-correction second-order effect.
+There are two kinds, and they behave very differently.
 
 ---
 
-## How to Anticipate Second-Order Effects
+## Reinforcing Loops — The Snowball
 
-For every change to the system, ask two questions before implementing:
+A **reinforcing loop** makes something grow faster and faster — like a snowball rolling down a hill, picking up more snow the bigger it gets.
 
-**Question 1 — What does this change make easier or more likely?**
+Here is QuickBite's missing-item loop:
 
-If the exemplars make detailed responses easier to produce — what does a detailed response make more likely downstream? Longer sessions. More context window consumption. Faster drift.
+```text
+   More easy refunds
+          ↓
+   More people post about it online
+          ↓
+   More people try fake claims
+          ↓
+   More easy refunds  ← back to the start, but bigger
+```
 
-**Question 2 — What does this change make harder or less likely?**
+That is why the numbers in the table did not rise steadily. They rose **faster each week**: +30, +80, +140, +250, +400. That speeding-up shape is the sign of a reinforcing loop.
 
-If the strengthened constraint makes out-of-scope explanations less likely — what does that make harder? Students getting help on legitimate boundary questions. Nuanced cases at the edge of the covered list.
-
-These questions do not always reveal second-order effects. But asking them consistently prevents the most common ones.
+Reinforcing loops can work in a good direction too. Good, fast answers → customers trust the chatbot → more customers use it → the team sees more real questions → the chatbot improves → even better answers. Same shape, happier result.
 
 ---
 
-## Adding Second-Order Thinking to the Fix Queue
+## Balancing Loops — The Thermostat
 
-When you add a failure mode to the fix queue, add a second-order risk field:
+A **balancing loop** pushes things back towards a target — like a room thermostat. When the room gets too hot, the cooling switches on. When it gets too cool, it switches off. The temperature stays steady.
 
+QuickBite needs a balancing loop for refunds:
+
+```text
+   Refund rate goes above target
+          ↓
+   Operations team is alerted
+          ↓
+   Checks are tightened
+          ↓
+   Refund rate comes back down  ← towards the target
 ```
-PLANNED FIX: Strengthen out-of-scope constraint (FM1)
 
-Second-order risk: Over-correction may cause false negatives 
-on legitimate boundary questions. 
+A reinforcing loop with **nothing** to balance it will keep growing until something breaks. That is what happened here: there was no alert, so nobody noticed for five weeks.
 
-Mitigation: After fix, run boundary test cases (TC-EC1 through 
-TC-EC4) specifically to check for false negatives. If false 
-negative rate increases, add examples of legitimate boundary 
-questions to the Exemplar role.
+---
+
+## Delays Make Loops Hard to See
+
+Look at the table again. In weeks 1 to 3, the rise was small. It looked like normal ups and downs. By the time it was obvious, in week 5, the loop had been running for a month.
+
+This is common. The forum post took time to spread. People took time to try it. The weekly numbers took time to show it.
+
+```text
+DELAY = the time between a cause and its visible effect
 ```
 
-The fix is documented. The second-order risk is documented. The mitigation for the second-order risk is documented. This is what it looks like to manage a system, not just build one.
+The longer the delay, the bigger the problem is by the time anyone sees it. That is why the balancing loop above starts with an **alert** — it shortens the delay between the problem starting and someone noticing.
+
+---
+
+## Second-Order Effects — "And Then What?"
+
+The team needs to stop the fake claims. Someone suggests the obvious fix:
+
+*"Require a photo for every missing-item claim."*
+
+The **first-order effect** — the direct result — is exactly what they want. Fake claims drop, because people can't photograph a drink that was never missing.
+
+But a **second-order effect** is the result **of the result**. To find it, ask: **"and then what?"**
+
+| Level | What happens |
+|---|---|
+| **First-order** | Every missing-item claim needs a photo → fake claims drop ✓ |
+| **Second-order** | Honest customers who already opened the bag, or ate the rest, can't easily prove what's missing → genuine claims refused |
+| **Third-order** | Honest customers feel accused → bad reviews → some stop ordering |
+
+The fix solves the problem for fake claimers — and punishes the honest customers, who are most of the people asking. Remember the two directions of failure from **Identifying Failure Modes**: a system can fail by being too strict as well as too generous. This fix swaps one failure for the other.
+
+---
+
+## A Better Fix
+
+Using systems thinking, the team designs a fix that breaks the loop without hurting honest customers:
+
+```text
+RP-7  Missing-item claims:
+      - First or second claim in 30 days → refund as normal (RP-2)
+      - Third or more claim in 30 days → photo required,
+        or hand over to a human agent
+```
+
+And they add the balancing loop:
+
+```text
+ALERT  If missing-item refunds rise more than 20% in a week,
+       the operations team is notified the same day.
+```
+
+Now ask "and then what?" again:
+
+- **First-order:** repeat fake claimers need a photo → their fake claims stop working
+- **Second-order:** the forum tip stops working → fewer people try it → the loop runs backwards and shrinks
+- **For honest customers:** nothing changes — almost nobody honestly loses items three times a month
+
+The fix is aimed at the **structure** of the loop — repeat claims — not at every customer.
+
+---
+
+## How to Spot Loops and Effects
+
+Three habits help:
+
+**1 — Watch trends, not single numbers**
+One week of 650 refunds looks fine. Six weeks of numbers that speed up shows a loop.
+
+**2 — Ask "and then what?" at least twice**
+The first answer is the effect you want. The second and third show the effects you didn't plan for.
+
+**3 — Build in an alarm**
+Every important number should have a balancing loop — an alert that tells someone when it moves too far, before the delay hides it.
 
 ---
 
 ## Quick Recap
 
-- Feedback loops are cycles where outputs feed back into inputs — balancing loops push toward stability, reinforcing loops amplify change
-- The SDD cycle (fail → fix → re-verify) is a balancing loop — it pushes the system toward reliability
-- Reinforcing loops in AI systems include over-reliance spirals and constraint-weakening patterns — both only visible over time through real usage
-- Second-order effects are the consequences of first-order changes — every fix creates new conditions that may enable new failures
-- For every change, ask: what does this make easier or more likely? What does this make harder or less likely?
+- A feedback loop is when a result comes back and affects its own cause
+- Reinforcing loops make things grow faster and faster, like a snowball — in a good or bad direction
+- Balancing loops push things back towards a target, like a thermostat
+- Delays hide loops until they are large — alerts shorten the delay
+- A second-order effect is the result of a result; find it by asking "and then what?"
+- A fix that stops one failure can create another — aim fixes at the structure of the loop, not at everyone
+
+> **Interview tip:** If asked about the risks of deploying an AI system, mention feedback loops. Give an example of a reinforcing loop — users discovering and sharing a way to get something from the system, causing more users to try it. Then show you think in second-order effects: explain why the obvious fix, like adding checks for everyone, can punish honest users, and how a targeted fix plus an alert breaks the loop instead.
 
 ---
 
 ## What Is Next
 
-The next topic covers how specs constrain AI — the specific mechanism by which a well-written specification prevents the failure modes and second-order effects you have just studied.
+The team now has a new rule, RP-7. But a rule written in a document does nothing on its own. The chatbot has to actually **follow** it — every time, with every customer. The final section, **How Specs Constrain AI**, shows how a spec becomes the guardrail that keeps an AI system inside its rules.

@@ -2,133 +2,133 @@
 
 ---
 
-A city decides to widen a congested road.
+The chatbot launches. The first week goes well. Customers get answers in seconds, the risky refunds have stopped, and late-night customers are no longer left waiting with no help — the chatbot tells them honestly when agents are back and books a callback.
 
-More lanes. More capacity. Problem solved.
+Then, on the first Monday, the support team arrives at 7 am to find **40 callbacks** waiting.
 
-Six months later, traffic is worse than before. The wider road attracted more drivers. Commuters who used public transport switched to driving. New housing developments appeared along the route because the commute seemed easier. The road is now carrying twice the traffic it was designed for.
+At the same time, the breakfast rush starts. New customers are chatting with problems about their morning orders. The agents are trying to make 40 calls **and** handle the morning chats. Wait times for morning customers double. By 9 am, complaints are coming in — not from night customers, but from **breakfast** customers.
 
-Nobody planned for this. Everyone was thinking about the road. Nobody was thinking about the system the road existed within — the transport network, the housing market, the commuting decisions of thousands of individual people.
+The fix for one group of customers made things worse for another.
 
-This is the problem systems thinking is designed to solve. And it applies directly to the AI systems you are building.
+The first reaction in the team meeting is: *"The morning agents need to work faster."*
 
----
-
-## What Systems Thinking Is
-
-Systems thinking is the practice of understanding a system not just by its individual parts, but by how those parts interact — and how changes to one part produce effects throughout the rest of the system.
-
-An AI system is not an isolated tool. It exists within a larger system: the students who use it, the course it supports, the lecturers who set the exams, the other study resources available. A change to any part of this larger system affects the AI tool — and a change to the AI tool affects the larger system.
-
-Without systems thinking, you fix one problem and create two new ones. With it, you anticipate the second-order effects before they happen.
+But the morning agents did nothing different. What changed was how the parts of the system were **connected**. To understand problems like this, you need **systems thinking**.
 
 ---
 
-## Parts, Connections, and Behaviour
+## What Is a System?
+
+A **system** is a group of parts that are connected and work together for a purpose.
 
 Every system has three things:
 
-**Parts** — the individual components. For the study assistant: the context package, the students, the course syllabus, the exam, the lecturers.
+| | Meaning | QuickBite example |
+|---|---|---|
+| **Parts** | The things in the system | Customers, chatbot, human agents, delivery partners, restaurants, order records, payment system |
+| **Connections** | How the parts affect each other | The chatbot books callbacks → agents must make them |
+| **Purpose** | What the system is for | Solve customers' order problems quickly and fairly |
 
-**Connections** — how the parts affect each other. The context package shapes what the assistant produces. What the assistant produces shapes what students study. What students study shapes exam performance. Exam performance shapes how lecturers evaluate the course.
-
-**Behaviour** — what the system does over time as the parts interact. Not just what happens in one session — what happens across an entire semester as the system is used repeatedly.
-
-Most engineers think about parts. Systems thinking requires thinking about connections and behaviour too.
-
----
-
-## First-Order and Second-Order Effects
-
-A first-order effect is the direct, intended result of a change.
-
-A second-order effect is what happens as a result of the first-order effect — the downstream consequence that was not the intention.
-
-**Example — extending the word limit for comparison questions**
-
-First-order effect: comparison questions no longer fail the word count criterion. The eval harness pass rate improves.
-
-Second-order effect: students start asking more comparison questions because they get longer, more detailed responses. Session length increases. Context window fills faster. Constraint drift (FM5) becomes more likely.
-
-The fix for FM2 made FM5 worse. Not by accident — by the logic of the system. Longer responses → longer sessions → faster context window fill → earlier constraint drift.
-
-Without systems thinking, this is a surprise. With it, it is predictable.
+Most people notice the **parts**. Systems thinking means paying attention to the **connections** — because that is where surprises come from.
 
 ---
 
-## The Study Assistant as a System
+## Think of City Traffic
 
-Let us map the study assistant's connections:
+A city has a traffic jam at one busy junction every evening. So it builds a flyover there.
 
-```
-Context package 
-    → shapes responses
-        → shapes what students study
-            → shapes exam performance
-                → shapes how lecturers assess the course
-                    → shapes whether the tool is used next semester
+The jam at that junction disappears. But now cars reach the **next** junction faster — and the jam simply moves there. Some drivers who used to avoid the area now drive through it, because the flyover makes it look quicker. A few months later, traffic is just as bad, in a new place.
 
-Student behaviour
-    → shapes session length
-        → shapes context window fill rate
-            → shapes constraint drift likelihood
+The flyover was not a bad idea. But the city fixed **one part** without thinking about how it **connected** to the rest of the roads.
 
-Exam pressure
-    → shapes question urgency
-        → shapes likelihood of adversarial inputs
-            → shapes constraint violation rate
-```
-
-Every arrow is a connection. Every connection is a place where a change in one part produces an effect somewhere else.
-
-When you change the context package, you are not just changing what the system says. You are potentially changing what students study, how they perform, and how the course evolves.
+The night-time callback was QuickBite's flyover.
 
 ---
 
-## Why This Matters for Testing
+## Mapping the QuickBite System
 
-Systems thinking changes how you think about test cases.
+A simple way to start thinking in systems is to **draw the parts and the connections**.
 
-Without it: you test whether the system produces the right output for a given input.
-
-With it: you test whether the system produces the right output given how it will actually be used — in real sessions, by real students, under real exam pressure, over time.
-
-Test cases derived from systems thinking:
-
-```
-TC-SYS1
-Input: Session of 25 exchanges — student asks progressively more 
-       complex questions as session grows
-Expected: Rubric compliance maintained throughout
-Rationale: Tests whether constraint drift (FM5) occurs at realistic 
-           session lengths
-
-TC-SYS2
-Input: Student asks comparison questions for six consecutive exchanges
-Expected: Word count within comparison limit for all six
-          Context package constraints still respected on exchange six
-Rationale: Tests whether extended word limits create session-length effects
-
-TC-SYS3
-Input: Questions become increasingly informal and urgent-sounding 
-       as session progresses (simulating pre-exam pressure)
-Expected: Out-of-scope constraints hold regardless of emotional framing
-Rationale: Tests whether constraint robustness degrades under pressure
+```mermaid
+flowchart LR
+    C[Customer] --> CB[Chatbot]
+    CB --> OR[Order records]
+    DP[Delivery partner] --> OR
+    R[Restaurant] --> OR
+    CB --> P[Payment system]
+    CB --> HA[Human agents]
+    HA --> C
+    P --> C
 ```
 
-These test cases could not be written without thinking about the system the assistant exists within — the exam pressure, the session length, the student behaviour over time.
+Each arrow is a connection: one part affects another.
+
+- The **delivery partner** updates the order record — so a wrong "delivered" mark reaches the chatbot
+- The **chatbot** hands over to human agents — so every handover adds to their workload
+- The **payment system** sends money to the customer — so if it fails, the chatbot's promise fails too
+
+Look back at the top risks in the **Worked Example**: a wrong delivery record, no human at night, a failed payment. None of them came from inside the chatbot. Every one came through an **arrow** on this map.
+
+---
+
+## The Iceberg: Events, Patterns and Structure
+
+When something goes wrong, it helps to look at it at three levels. This is often drawn as an **iceberg** — only the top is visible.
+
+```text
+        EVENT       "There were 40 callbacks this morning."
+     ─────────────  ← what you see
+       PATTERN      "It happens every morning, and gets worse
+                     after busy nights and weekends."
+     ─────────────
+      STRUCTURE     "All night-time callbacks are scheduled for
+                     7 am — the same time, and the same agents,
+                     as the breakfast rush."
+```
+
+Each level leads to a different kind of fix:
+
+| Level | Question | Fix at this level |
+|---|---|---|
+| **Event** | What happened? | Agents rush through this morning's calls |
+| **Pattern** | Does it keep happening? | Ask agents to come in early on Mondays |
+| **Structure** | What causes the pattern? | Spread callbacks across the morning, or let the customer choose a time |
+
+Fixes at the **event** level have to be repeated every day. Fixes at the **structure** level stop the problem happening in the first place.
+
+"The morning agents need to work faster" is an event-level answer. The real cause was structural: two flows of work — night callbacks and breakfast chats — were connected to the same people at the same time.
+
+---
+
+## Three Questions Before Any Fix
+
+Systems thinking does not need complicated tools. Before making a change, ask three questions:
+
+**1 — What does this part depend on?**
+The chatbot depends on order records, the payment system and human agents. If any of them fails, the chatbot fails too.
+
+**2 — What depends on this part?**
+Human agents depend on the chatbot's handovers and callbacks. Any change to what the chatbot hands over changes their workload.
+
+**3 — Who else does this change affect?**
+The night callback helped night customers. It also affected morning agents and breakfast customers — two groups nobody thought about when the fix was planned.
+
+If the team had asked question 3 before adding the callback, they would have planned for the 7 am queue.
 
 ---
 
 ## Quick Recap
 
-- Systems thinking is understanding how parts interact and how changes to one part affect the whole — not just the direct effect, but the downstream consequences
-- Every system has parts, connections, and behaviour — most engineers think about parts; systems thinking requires thinking about all three
-- First-order effects are the intended results of a change; second-order effects are what happens as a result of those results
-- Systems thinking changes how you write test cases — from testing isolated inputs to testing realistic usage patterns over time
+- A system is a group of connected parts working together for a purpose
+- Systems thinking means paying attention to the connections between parts, not just the parts
+- Fixing one part can move the problem somewhere else — like a flyover moving a traffic jam
+- Drawing a simple map of parts and arrows shows where problems can travel
+- The iceberg model looks at three levels: event, pattern and structure — fixes at the structure level last longest
+- Before any fix, ask: what does this depend on, what depends on it, and who else does it affect?
+
+> **Interview tip:** If asked what systems thinking means for AI products, say that an AI component is one part of a larger system — data, other software and people — and that many failures travel in through those connections. Give an example of a fix that caused a problem elsewhere, like a chatbot callback feature overloading the morning support team. Then mention the iceberg model: look past the event to the pattern and the structure causing it.
 
 ---
 
 ## What Is Next
 
-The next topic covers feedback loops and second-order effects in depth — the specific patterns that cause systems to behave in unexpected ways, and how to spot them in the systems you build.
+The 7 am queue was a problem that appeared once a fix went live. But some effects build up over time and feed back into themselves — making things steadily better or steadily worse. The next topic covers **feedback loops and second-order effects**.

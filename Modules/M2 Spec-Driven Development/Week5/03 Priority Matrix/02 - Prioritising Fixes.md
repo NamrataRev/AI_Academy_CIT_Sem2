@@ -2,114 +2,153 @@
 
 ---
 
-You have identified five failure modes. Three need to be fixed before deployment. You have two days.
+The team shares the finished matrix. The head of operations likes it — and asks the next question:
 
-This is the reality of building systems. Time and effort are always limited. You cannot fix everything at once. You need a principled way to decide what to fix first — so the most important fixes happen before the most important deadline.
+*"Good. So what happens on Monday morning?"*
 
-Prioritising fixes is not about doing less. It is about doing the right things in the right order.
+The matrix shows which box each fix belongs in. It does not show **what order** to do them in, or **what will be ready** on launch day. The team has three weeks and three people. They need a plan.
 
----
-
-## The Prioritisation Order
-
-Within the "fix before deployment" category, use three rules to sequence the work:
-
-**Rule 1 — Fix the highest risk score first**
-
-Among the failures that must be fixed before deployment, start with the highest risk score. It is the most dangerous. If you run out of time, you want the highest-risk failures addressed, not the most recently remembered ones.
-
-For the study assistant: FM1 (score 12) before FM4 (score 9) before FM5 (score 8).
-
-**Rule 2 — Fix the easiest high-risk failure first if scores are close**
-
-When two failures have similar risk scores and similar priority, fix the easier one first. An easy fix that takes thirty minutes produces a measurable improvement in the pass rate immediately. That improvement gives you evidence the system is getting better — and it frees mental space to focus on the harder fix.
-
-FM5 (constraint drift — fix: add compaction instruction) is easier to address than FM4 (silent failure — fix: add uncertainty disclosure and revise opening statement). If time is short, fixing FM5 first is a defensible choice even though FM4 has a higher score — because FM5's fix is low-effort and high-impact.
-
-**Rule 3 — Fix specification before implementation**
-
-When a failure requires both a specification update and an implementation update, fix the specification first. The specification change defines what correct looks like. The implementation change makes the system produce it. Getting the specification wrong first means fixing the implementation against the wrong target.
-
-For FM1: update FR3 and the constraint wording (specification) before updating the context package (implementation).
+This topic turns the matrix into that plan.
 
 ---
 
-## When Time Is Genuinely Limited
+## Five Rules for Ordering Fixes
 
-Sometimes the deadline is fixed and the fixes are not all completable in time. Here is how to handle this responsibly:
+### Rule 1 — Quick wins first
 
-**Fix severity-3 failures first — no exceptions**
+Quick wins give the biggest improvement for the least work. Do them in the first few days.
 
-Any failure with severity 3 must be addressed before deployment, regardless of likelihood or time pressure. A severe, undetectable failure that slips into production is harder to fix after the fact than it was to prevent beforehand.
+If there are several, start with the **most severe**. That puts **H — hide phone numbers** (severity 5) ahead of **G — honest night message**.
 
-FM4 (silent failure, severity 3) gets fixed before deployment even if everything else has to wait.
+### Rule 2 — Start big projects early
 
-**Document unfixed failures explicitly**
+Big projects take time — and often depend on other people. If you wait until the quick wins are done, they will not finish before launch.
 
-If a failure mode cannot be fixed before deployment, it must be documented in the Governance Note under Known Risks. The documentation should include:
-- What the failure is
-- Why it was not fixed before deployment
-- What the workaround is for users
-- When it will be addressed
+The fix for **F — confirm before saying "refunded"** needs the payments team. They have their own work and cannot start straight away. So the team sends the request on **day one**, even though their own part of the work comes later.
 
-Deploying with a known unfixed failure is sometimes acceptable. Deploying with an undocumented known failure is not.
-
-**Reduce scope if necessary**
-
-If there is not enough time to fix all required failures and maintain full scope — reduce scope. Deploy a more limited version of the system that does not encounter the unfixed failure modes.
-
-For the study assistant: if FM1 cannot be fixed in time, deploy with a reduced covered topic list — fewer topics means fewer boundary cases where FM1 is likely to trigger.
-
-Reduced scope, properly documented, is better than full scope with undisclosed known failures.
-
----
-
-## After Deployment — The Fix Queue
-
-Failures that were not addressed before deployment do not disappear. They go into a fix queue — prioritised and scheduled.
-
-The fix queue is part of the changelog:
-
-```
-KNOWN ISSUES — FIX QUEUE:
-
-FM3 — Missing rubric element
-Priority: Medium (risk score 4)
-Planned fix: Add "why" phrasing test cases, extend rubric instruction
-Target: v1.3
-
-FM2 — Word limit exceeded on comparison questions  
-Priority: Low (risk score 2)
-Planned fix: Update FR4 to distinguish response types
-Target: v1.2 (already included in current release)
+```text
+Starting a big project ≠ finishing it.
+Start early, so waiting time overlaps with other work.
 ```
 
-The fix queue makes unfixed failures visible — to you, to teammates, and to anyone who inherits the system. It is the difference between "we know about this and are addressing it" and "we have no idea what is wrong."
+### Rule 3 — Fill-ins go in the gaps
+
+Fill-ins are small. They fit into the spare time while waiting on a big project — like the half-day fix for **B — stop reading delivery notes** while the payments team is busy.
+
+### Rule 4 — Say no to money pits — and write down why
+
+The newer AI model goes on a **"not now" list**, with one line explaining the decision:
+
+*"Not now: the top risks come from data, staffing and payments, not the AI. Retesting would take weeks. Revisit after launch."*
+
+Writing it down matters. Without a reason on record, the same idea comes back in every meeting.
+
+### Rule 5 — Some fixes belong after launch
+
+Hiring night-shift agents is a good idea — but hiring takes months. It goes on the plan for **after launch**, not into the three weeks.
 
 ---
 
-## Communicating Prioritisation Decisions
+## When a Big Project Won't Be Ready: Use a Stopgap
 
-When you document the priority matrix and the fix decisions, include the reasoning.
+The team estimates that the payment confirmation fix (F) will not be finished until **two weeks after** launch. Does that mean customers will be told "refunded" when the payment failed, for those two weeks?
 
-Not just: "FM1 fixed, FM3 deferred."
+Not if the team adds a **stopgap** — a quick, temporary fix that reduces the risk until the real fix is ready.
 
-But: "FM1 fixed before deployment — risk score 12, detectability 3, student impact on exam performance. FM3 deferred to v1.3 — risk score 4, low likelihood, student can re-ask if response incomplete."
+For F, the stopgap is a change in wording. Instead of *"Your refund is done"*, the chatbot says:
 
-The reasoning makes the decision auditable. Someone reading the documentation later — including you, three months from now — can understand why each decision was made. This is governance in practice.
+*"I've requested your refund of ₹40. You'll get a confirmation message within 24 hours."*
+
+It takes an hour to change. It does not solve the problem completely — a failed payment still needs fixing — but the customer is no longer told something untrue, and they know to expect a confirmation.
+
+| | Real fix | Stopgap |
+|---|---|---|
+| **Effort** | Two weeks plus the payments team | One hour |
+| **Result** | Problem solved | Risk reduced until the real fix arrives |
+| **When** | After launch | Before launch |
+
+A stopgap is not an excuse to skip the real fix. It is what keeps customers safe **while** the real fix is being built.
+
+---
+
+## The Plan
+
+Putting the five rules and the stopgap together:
+
+| When | Work | Box |
+|---|---|---|
+| **Week 1** | Hide phone numbers (H) | Quick win |
+| | Honest night message + callback (G) | Quick win |
+| | Send request to payments team (F) | Big project — start |
+| | Start: software calculates lateness (A + E) | Big project — start |
+| **Week 2** | Continue lateness calculation (A + E) | Big project |
+| | Stop reading delivery notes (B) | Fill-in |
+| | Stopgap wording for refunds (F) | Stopgap |
+| **Week 3** | Finish lateness calculation (A + E) | Big project — finish |
+| | Ask which order (C) | Fill-in |
+| | Full test suite run — every test, every fix | Verify |
+| **After launch** | Payment confirmation (F) · Night-shift agents (G) | Big projects |
+| **Not now** | Newer AI model · Friendlier replies | Money pit · Fill-in |
+
+Notice the last line of Week 3. Every fix is a change to the system — and as you saw in the **Spec, Build, Verify, Revise** cycle, any change can break something that used to work. So the plan saves time at the end to run the **whole** test suite again, not just the new tests.
+
+---
+
+## The Launch Decision
+
+On the Friday before launch, the team re-scores every risk with the fixes and stopgap in place:
+
+| Risk | RPN before | RPN at launch |
+|---|---|---|
+| D — Wrong delivery record | 60 | 16 |
+| G — No human at night | 36 | 16 |
+| F — "Refunded" but payment failed | 32 | 16 (stopgap) |
+| A — Believes a false claim | 32 | 8 |
+| B — Hidden instructions | 24 | 12 |
+| E — Boundary mistake | 24 | 6 |
+| C — Wrong order | 18 | 9 |
+| H — Phone numbers | 15 | 5 |
+
+No risk is zero. That is normal — **no system is risk-free**. The risk that is left after the fixes is called **residual risk**.
+
+The head of operations reads the table and makes the decision: launch, with the remaining risks written down and the after-launch fixes on the plan. Everyone knows what risks are still there and what is being done about them.
+
+That is a very different launch from *"we tested it and it seems fine."*
+
+---
+
+## Common Slips
+
+**Doing only quick wins**
+They feel productive, but big projects that start late do not finish in time.
+
+**Starting big projects too late**
+Other teams have their own schedules. Ask on day one.
+
+**Saying yes to everything**
+A plan with no "not now" list is not a plan. It is a wish list.
+
+**Forgetting to retest**
+Every fix is a change. Run the full test suite before launch.
 
 ---
 
 ## Quick Recap
 
-- Prioritise within "fix before deployment" by: highest risk score first, easiest high-risk fix if scores are close, specification before implementation
-- Severity-3 failures must be fixed before deployment regardless of time pressure — no exceptions
-- Unfixed failures must be documented in the Governance Note — deploying with undocumented known failures is not acceptable
-- Reduce scope rather than deploy with undisclosed failures
-- Unfixed failures go into a documented fix queue — making them visible and scheduled, not forgotten
+- The matrix shows which box a fix belongs in; prioritising turns it into a plan
+- Rule 1: quick wins first — most severe first
+- Rule 2: start big projects early, especially ones that need other teams
+- Rule 3: fill-ins go in the gaps
+- Rule 4: say no to money pits — and write down why
+- Rule 5: some fixes belong after launch
+- A stopgap is a quick, temporary fix that reduces a risk until the real fix is ready
+- Rerun the full test suite after all fixes — every fix is a change
+- No system is risk-free; the risk left after fixes is called residual risk, and it should be written down and accepted openly
+
+> **Interview tip:** If asked how you prioritise fixes before a release, describe the impact–effort matrix, then explain two things that show real experience: starting big projects early because they depend on other teams, and using a stopgap to reduce a risk when the real fix will not be ready in time. Finish by saying you would launch with residual risks written down and accepted — not with "it seems fine."
 
 ---
 
 ## What Is Next
 
-The next topic introduces systems thinking — how to see the study assistant not as an isolated tool but as part of a larger system, and why changes to one part produce unexpected effects in other parts.
+The plan looks solid. But one fix has a side effect nobody expected. The night-time callback means every customer who chats between 1 am and 7 am gets a call in the morning — and at 7 am, the support team arrives to find a queue of callbacks waiting before the breakfast rush even starts. Fixing one part of a system can create a problem somewhere else. The next section, **Systems Thinking**, explains why.
