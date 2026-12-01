@@ -2,171 +2,155 @@
 
 ---
 
-The team's first meeting with the principal does not go well.
+## Start Here: A Meeting That Failed
 
-They start with how AI language models work. Then how the assistant will read the admissions page. Then the nine requirements, one by one.
+The team's first meeting with the clinic manager goes like this:
 
-Ten minutes in, the principal is checking her phone. Twelve minutes in, she interrupts:
+```text
+Minute 0–5    How AI language models work
+Minute 5–10   How WhatsApp connects to the doctor schedule
+Minute 10     (Manager glances at the waiting room)
+Minute 12     "Sorry — what exactly do you need from me? And what will it cost?"
+```
 
-*"Sorry — what exactly are you asking me for? And what will it cost?"*
+A patient emergency pulls the manager away. The meeting ends with *"Send me something short."* No decision. A week lost, with only eight weeks to launch.
 
-The meeting ends with: *"Send me something short and we'll talk next week."* No decision. A week lost — with only eight weeks to launch.
-
-The content was right. The **order** was wrong. The most important things — what they wanted and what it cost — came last, after the principal had stopped listening.
+The content was right. The **order** was wrong. What they needed, and what it cost, came **last**.
 
 ---
 
 ## Start With the Answer
 
-Think of a newspaper article. The headline and first sentence tell you the most important thing. The details come after. If you stop reading after one paragraph, you still know what happened.
+A newspaper puts the most important thing in the **headline**. If you stop after one paragraph, you still know what happened.
 
-A spec presentation should work the same way. Say the **most important thing first** — what you are proposing and what you need — then give the reasons and details.
-
-This is often called **"bottom line up front"**.
+Do the same: **say what you want first, then why**. This is called **"bottom line up front"**.
 
 ```text
-WRONG ORDER                       RIGHT ORDER
-Background                        What we propose + what we need
-How the technology works          Why — the problem in numbers
-Requirements one by one           How we'll know it worked
-Cost (finally)                    Scope, risks, cost, timeline
-What we're asking for (at last)   The decision needed today
+WRONG ORDER                     RIGHT ORDER
+Background                      What we want + what we need from you
+How the technology works        The problem, in numbers
+Requirements one by one         How we'll know it worked
+Cost (finally)                  Limits, risks, cost
+What we're asking (at last)     The decision needed today
 ```
 
-If the meeting is cut short after two minutes, the right order still gets the message across.
+In a busy clinic, meetings get cut short. With the right order, even **two minutes** gets the message across.
 
 ---
 
-## A Simple Structure for Any Spec Presentation
+## The 7-Part Structure
 
-Seven parts, in this order. Each one answers a question the audience is already asking:
-
-| Part | The audience's question | Greenfield example |
+| Part | Their question | CityCare |
 |---|---|---|
-| **1. The ask** | What do you want from me? | Approve an AI admissions assistant, live in 8 weeks |
-| **2. The problem** | Why does this matter? | 3,000 emails a month, 4-day replies, 1 in 5 applicants lost |
-| **3. The proposal** | What exactly will you build? | An assistant that answers admissions questions from one official page |
-| **4. Success** | How will we know it worked? | Answers in under a minute; repeat emails halved; every answer matches the page |
-| **5. Scope and limits** | What won't it do? | No admission decisions, no promises, no application status yet |
-| **6. Risks** | What could go wrong? | Wrong information if the page is out of date; how that is handled |
-| **7. Cost, timeline, decision** | What will it take, and what do I decide? | Cost, 8-week plan, sign-off needed today |
+| **1. The ask** | What do you want? | Approve a WhatsApp appointment assistant, live in 8 weeks |
+| **2. Problem** | Why does it matter? | ~400 calls a day; 6 in 10 morning calls unanswered; 1 in 10 wasted trips |
+| **3. Proposal** | What will you build? | Timings and bookings on WhatsApp, 24/7, from one online schedule |
+| **4. Success** | How will we know? | Unanswered calls under 2 in 10; booking under 2 minutes |
+| **5. Limits** | What won't it do? | No medical advice; emergencies sent to 112 |
+| **6. Risks** | What could go wrong? | Schedule out of date → wrong timings; updated within 30 minutes of any leave |
+| **7. Cost and decision** | What do I decide? | Cost; sign off today |
 
-Every part comes straight from the spec. Nothing new is invented for the presentation — it is the same spec, **re-ordered for the listener**.
+Nothing new is invented. It's **the same spec, in the listener's order**.
 
 ---
 
-## The Principal's Version — on One Page
+## The One-Pager
 
 ```text
-ADMISSIONS ASSISTANT — DECISION NEEDED TODAY
+WHATSAPP APPOINTMENT ASSISTANT — DECISION NEEDED TODAY
 
-THE ASK     Approve an AI admissions assistant, live before
-            applications open (8 weeks).
-
-PROBLEM     3,000 emails/month at peak · replies take 4 days ·
-            1 in 5 applicants who wait 3+ days never apply.
-
-PROPOSAL    An assistant on the admissions page that answers
-            eligibility, fee, deadline and document questions
-            24/7, from one official, up-to-date page.
-
-SUCCESS     Answers in under 1 minute · repeat emails halved ·
-            every answer matches the official page.
-
-WON'T DO    Decide or promise admission · scholarships ·
-            application status (planned for later).
-
-RISKS       If the page is wrong, the assistant is wrong →
-            admissions updates the page within 1 working day.
-
-COST        Within the existing website budget.
-
-DECISION    Sign-off today, to start the build on Monday.
+THE ASK    Approve a WhatsApp appointment assistant, live in 8 weeks
+PROBLEM    ~400 calls/day · 6 in 10 morning calls unanswered ·
+           1 in 10 patients arrive when their doctor isn't in
+PROPOSAL   Patients check timings and book, cancel or reschedule on
+           WhatsApp, 24/7, from one online doctor schedule
+SUCCESS    Unanswered calls under 2 in 10 · booking under 2 minutes ·
+           wasted trips under 1 in 50
+WON'T DO   Give medical advice · handle emergencies (sends them to 112)
+RISKS      Schedule wrong → timings wrong → updated within 30 min of leave
+COST       Within the clinic's budget
+DECISION   Sign-off today, build starts Monday
 ```
 
-One page. Two minutes to read. Everything the principal needs to decide.
+Two minutes to read. Everything needed to decide.
 
 ---
 
 ## Same Structure, Different Weight
 
-From **Knowing Your Audience**, each group cares about different things. The **structure stays the same** — what changes is how much time each part gets:
+From **Knowing Your Audience**, each group cares about different things. The **structure stays the same**. What changes is where you spend the time:
 
-| Part | Principal | IT team | Admissions staff |
-|---|---|---|---|
-| The ask | Approve and fund | Build it in 8 weeks | Help us test it, keep the page updated |
-| Problem | **Short, with numbers** | Short | Short — they live it every day |
-| Proposal | One sentence | **Full requirements** | **What it answers, and what comes to them** |
-| Success | **Goals** | Acceptance criteria | Fewer repeat emails |
-| Scope and limits | Short | **Detailed** | **Detailed** |
-| Risks | **Reputation** | **Data, privacy, uptime** | **Being blamed for its mistakes** |
-| Cost and timeline | **Detailed** | Timeline | When it starts |
-
-The bold cells are where each audience spends most of its time.
+| Part | Manager | IT vendor | Receptionists | Doctors |
+|---|---|---|---|---|
+| Problem | **Numbers** | Short | Short (they live it) | Short |
+| Proposal | One line | **Full requirements** | **What comes to them** | One line |
+| Limits and risks | Reputation | **Data, uptime, double booking** | What changes daily | **Safety rules** |
+| Cost and timeline | **Detailed** | Timeline | Start date | — |
 
 ---
 
 ## Show One Example
 
-Numbers persuade. But one real example makes people **understand**.
-
-In every meeting, the team shows a short sample conversation:
+Numbers persuade. **An example makes people understand.**
 
 ```text
-Applicant: wat is fee for bsc cs
-Assistant: The fee for B.Sc Computer Science is ₹85,000 per
-           year. (Admissions page, updated 1 June)
+Patient:    is skin doctor there tomorrow
+Assistant:  Yes. The skin specialist is in tomorrow, 10 am to 1 pm.
+            Shall I book a slot? (Doctor schedule, updated today 9:15 am)
 
-Applicant: i got 58% can i get b.com
-Assistant: B.Com requires at least 60% in Class 12. For
-           questions about your application, please contact
-           the admissions office: admissions@greenfield.edu
+Patient:    my mother has chest pain and is sweating
+Assistant:  This could be an emergency. Please call 112 now, or go to the
+            nearest emergency department immediately.
 ```
 
-The principal sees what applicants will see. IT sees what has to be built. The admissions staff see that the assistant hands difficult questions to them, rather than making promises. Ten seconds of example does more than ten minutes of explanation.
+The manager sees what patients will see. The IT vendor sees what to build. The doctors see the emergency rule working. **Ten seconds of example beats ten minutes of explanation.**
 
 ---
 
-## Be Honest About What Is Not Decided
+## Two More Habits
 
-It is tempting to hide open questions, so the plan looks finished. Do the opposite.
+**Be honest about what's not decided.** *"Test reports are planned for later. Here's why."* If they find a gap themselves later, it looks like you hid it.
 
-Ending with *"Two things are still open — hostel fees, and the fee rules for different quotas — and here is how we'll decide them"* builds **trust**. If the audience finds the gap themselves later, it looks like you missed it, or hid it.
+**Prepare for the obvious questions.** Write down the **3 questions** you're most likely to be asked, with answers. The manager asked: *"Couldn't we just hire one more receptionist?"* The team was ready: one more person helps from 9 to 5, but many patients message at night, and staff would still be reading from a paper register.
 
 ---
 
-## Handling Questions
+## Your Turn: Fix the Order
 
-The principal asks: *"Couldn't we just hire two extra staff for the season?"*
+These slides for the manager are in the wrong order. Put them right:
 
-The team is ready, because they compared options back in **Understanding the Problem**: extra staff would help during office hours, but many applicants ask at night and on weekends, and staff would still be answering from 12 PDFs that disagree. The single admissions page helps **both** options.
+```text
+a. Cost and timeline
+b. How the AI model reads WhatsApp messages
+c. What we're asking you to approve
+d. The problem in numbers
+e. The decision needed today
+```
 
-Preparing for the obvious questions is part of the structure. Before each meeting, write down the three questions you are most likely to be asked — and the answer to each.
+*Answer:* **c → d → a → e.** And **b**? Leave it out for the manager. Save it for the IT vendor.
 
 ---
 
 ## The Second Meeting
 
-The team goes back with the one-page version. They start with the ask, show the problem in numbers, show the sample conversation, and finish with the decision needed.
+One page. The ask first, the problem in numbers, the two-message example, the decision last.
 
-The meeting takes eleven minutes. The principal signs off, and asks one thing: a short update on the goals after the first month.
+**Nine minutes. Signed off**, with one request: a short update on the goals after the first month.
 
 ---
 
 ## Quick Recap
 
-- Start with the answer — what you propose and what you need — then give the reasons
-- Use a fixed structure: the ask, problem, proposal, success, scope and limits, risks, cost and the decision
-- Every part comes from the spec — the presentation is the same spec, re-ordered for the listener
-- Keep the structure; change how much time each part gets for each audience
-- Show one real example — it makes people understand
-- Be open about what is not decided yet
-- Prepare answers to the three questions you are most likely to be asked
+- **Bottom line up front**: what you want, then why
+- Use the **7-part structure**: the same spec, re-ordered for the listener
+- Keep the structure; **change the weight** for each audience
+- Show **one real example**
+- Be **open** about what's undecided, and prepare for the **3 most likely questions**
 
-> **Interview tip:** If asked how you would present a technical proposal to leadership, say you put the bottom line first — what you propose and the decision you need — then the problem in numbers, how success will be measured, the risks and the cost. Mention showing one concrete example, like a sample conversation, and being open about what is still undecided. That shows you can get a decision, not just give a presentation.
+> **Interview tip:** When presenting to leadership, put the proposal and the decision needed first, then the problem in numbers, how success will be measured, risks and cost. Show one concrete example, like a sample conversation, and be open about what's still undecided. That shows you can get a decision, not just give a presentation.
 
 ---
 
 ## What Is Next
 
-The spec is signed off and the build begins. But specs can fail in ways that are not obvious at the start. The next section, **Common SDD Failure Patterns**, begins with the most common one: **vague specs**.
+The spec is signed off and building begins. But specs can fail in ways that aren't obvious at the start. The next section, **Common SDD Failure Patterns**, begins with the most common one: **vague specs**.

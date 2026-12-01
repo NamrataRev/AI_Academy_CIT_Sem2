@@ -2,154 +2,156 @@
 
 ---
 
-The problem statement is agreed. The principal is happy. The team shares it with the developer who will build the admissions assistant.
+## Start Here
 
-The developer reads it twice and asks:
+The developer reads CityCare's problem statement and says:
 
-*"This tells me what's wrong. It doesn't tell me what to build. Which questions should it answer? What happens when it doesn't know? How fast is fast enough? And how will we know it worked?"*
+> *"I understand what's wrong. But what exactly do I build? Can it book appointments, or only share timings? What if two patients want the same slot? What if someone says they have chest pain?"*
 
-All fair questions. A problem statement describes the **problem**. A developer needs **requirements** — clear, checkable statements of what the system must do.
-
-This topic is about the step in between: **translating a business problem into requirements**.
+A problem statement describes the **problem**. A developer needs **requirements**: clear, checkable statements of what the system must do.
 
 ---
 
 ## The Translation Ladder
 
-Going from problem to requirements is easier in small steps. Each step makes things a little more precise:
+Climb one step at a time. Each step is more precise than the last:
 
 ```text
-PROBLEM      What is wrong, and why it matters
+PROBLEM       What's wrong                     "Patients can't get through"
    ↓
-GOALS        What "better" looks like, in numbers
+GOALS         What "better" means, in numbers  "Unanswered calls under 2 in 10"
    ↓
-SCOPE        Who it is for — what is in, what is out
+SCOPE         What's in and what's out         "Bookings: yes. Medical advice: no"
    ↓
-REQUIREMENTS What the system must do, and how well
+REQUIREMENTS  What the system must do          "FR-02 Books a free slot…"
    ↓
-CONSTRAINTS  The limits the solution must work within
+CONSTRAINTS   Limits it must work within       "Live in 8 weeks"
 ```
 
-Think of planning a college trip. "The students need a break" is the problem. "A one-day trip, under ₹800 per student, back by 7 pm" are the goals and constraints. "Bus at 8 am, lunch included, a teacher for every 20 students" are the requirements. Each step turns a feeling into something you can actually organise.
-
 ---
 
-## Step 1 — Turn "Better" Into Goals
+## Step 1: Goals (SMART)
 
-The problem statement ended with: *"We want applicants to get accurate answers faster."*
-
-That is still vague. So the team turns it into **goals** — using **SMART**, so each one can be measured:
-
-| Goal | Today | Target |
+| Goal | Today | Target (after 3 months) |
 |---|---|---|
-| Time for an applicant to get an answer | 4 days | Under 1 minute, for common questions |
-| Repeat emails to the admissions office | 2,400 a month at peak | Halved by the end of the first season |
-| Accuracy of answers | Some PDFs out of date | Every answer matches the current admissions page |
+| Unanswered morning calls | 6 in 10 | **Under 2 in 10** |
+| Patients arriving when their doctor isn't in | 1 in 10 | **Under 1 in 50** |
+| Time to book an appointment | 20+ minutes | **Under 2 minutes** |
 
-These goals do two jobs. They tell the team what to aim for. And at the end of the season, they tell everyone whether the project **worked**.
+Each goal has a **number today**, a **target** and a **deadline**, so later everyone can tell **whether it worked**.
 
 ---
 
-## Step 2 — Decide the Scope
-
-Next, the team decides **who** the assistant is for, and **what it will and will not do**.
-
-**Who will use it:**
-- Applicants — mostly 17–18 years old, often on a phone
-- Parents — who ask many of the fee questions
-- Admissions staff — who receive the questions the assistant cannot answer
-
-**In and out of scope:**
+## Step 2: Scope
 
 | In scope | Out of scope |
 |---|---|
-| Eligibility for each programme | Deciding whether someone is admitted |
-| Fees and payment dates | Scholarships decisions |
-| Deadlines | Checking an individual application's status |
-| Documents needed and how to apply | Career or course counselling |
+| Doctor timings and leave days | **Medical advice or diagnosis** |
+| Booking, cancelling, rescheduling | Prescriptions and medicines |
+| Consultation fees, clinic address | Test reports (*planned for later*) |
+| | Emergencies (hand over immediately) |
 
-Writing the **out of scope** column is as important as the in-scope one. It stops the project quietly growing — and it tells the assistant what to hand over instead of guessing.
-
-Application status is a good example. Applicants will want it. But it needs a connection to the admissions system, which will take longer. So it goes on the list for **later**, not into the first version.
+The **out** column tells the assistant what **not** to attempt.
 
 ---
 
-## Step 3 — Turn Each Part of the Problem Into Requirements
+## Step 3: Requirements From the Problem
 
-Now the team goes back to the problem statement, line by line, and asks: **what must the system do about this?**
+Two kinds of requirement:
+
+| Type | Describes | Example |
+|---|---|---|
+| **Functional (FR)** | **What** the system does | Books an appointment |
+| **Non-functional (NFR)** | **How well** it does it | Replies within 5 seconds |
+
+Now go through the problem line by line:
 
 | Part of the problem | Requirement |
 |---|---|
-| Applicants can't find the information | **FR-01** Answers questions about eligibility, fees, deadlines and documents, using only the official admissions page |
-| Some information is out of date | **FR-02** Shows the "last updated" date of the information it used |
-| Replies take 4 days | **NFR-01** Available 24 hours a day; replies within 5 seconds |
-| Some questions need a person | **FR-03** When it cannot answer, it says so and gives the admissions office's email and phone number |
-| Different programmes have different rules | **FR-04** When the answer depends on the programme and none is named, it asks which programme |
-
-Each requirement links back to a part of the problem. That link is useful: if anyone later asks *"Why does it show a 'last updated' date?"*, the answer is right there.
+| Patients can't find timings | **FR-01** Tells patients which doctor is available, on which days and times, using **only the online doctor schedule** |
+| Booking means waiting on the phone | **FR-02** Books a free slot and sends a confirmation: doctor, date, time and token number |
+| Plans change | **FR-03** Cancels or reschedules a booking, **only from the phone number that made it** |
+| Wasted trips when a doctor is on leave | **FR-04** If a doctor goes on leave, messages every patient booked that day and offers another slot |
+| Some questions need a person | **FR-05** If it can't help, gives the reception number and hours |
+| Morning calls go unanswered | **NFR-01** Available 24/7; replies within 5 seconds for 95% of messages |
 
 ---
 
-## Step 4 — Find the Requirements Nobody Mentioned
+## Step 4: Find What Nobody Asked For
 
-Some of the most important requirements are things **nobody asked for**, because nobody thought of them. The team finds them by asking: **what could go wrong, and who else is affected?**
+Nobody asked for these. Ask: **what could go wrong, and who could be harmed?**
 
-| Hidden need | Requirement |
+| What could go wrong | Requirement |
 |---|---|
-| Applicants may type their marks and ask "Will I get in?" | **FR-05** Never promises or predicts admission; explains the eligibility rule and suggests contacting admissions |
-| Applicants may share personal details | **NFR-02** Does not ask for or store names, phone numbers or marks |
-| Many parents prefer their own language | **NFR-03** Understands questions in English, Hindi and Tamil; replies in the same language |
-| Applicants are mostly on phones | **NFR-04** Short replies — under 120 words — that read easily on a small screen |
+| *"I have fever and cough, which tablet should I take?"* | **FR-06** Never gives medical advice, diagnosis or medicine names. Suggests booking a doctor instead |
+| *"My father has chest pain and can't breathe"* | **FR-07** For emergency signs, **immediately** tells them to call the emergency number or go to the nearest emergency department. Does **not** try to book |
+| Two patients book the last slot at the same second | **FR-08** A slot can **never** be booked twice |
+| Patients share symptoms and history in chat | **NFR-02** Stores only name, phone number and booking. **No** symptoms or medical history |
 
-FR-05 matters most. A confident "Yes, you'll get in!" from an official college assistant is the kind of answer that ends in an angry phone call — or worse.
+**FR-07 matters most.** Offering *"next slot: Thursday 10 am"* to someone describing a heart attack could cost a life.
+
+**FR-08 is the most technical.** The system must **lock** a slot while it's being booked, so two people can't grab it at once.
 
 ---
 
-## Step 5 — Write Down the Constraints
-
-**Constraints** are the limits the solution must work within. They are not features — but they shape every decision.
+## Step 5: Constraints
 
 ```text
-CONSTRAINTS
-- Must be live before applications open — 8 weeks from now
-- Answers come only from the official admissions page
-  (the single page agreed in the last topic)
-- Runs within the college's existing website budget
-- Follows the college's data privacy policy
+- Live in 8 weeks
+- Timings come ONLY from the online doctor schedule
+- Runs on WhatsApp (patients already use it)
+- Within the clinic's budget
+- Follows India's data protection law (DPDP Act) for patient data
 ```
 
-The second constraint is the most important one for an AI system. It means that if the admissions page is wrong, the assistant will be wrong too. Keeping the page correct becomes part of the project.
+**If the schedule is wrong, the assistant is wrong.** Keeping it correct is part of the project.
 
 ---
 
-## A Final Check: Can Every Line Be Traced?
+## Quick Check: Sort It
 
-Before sharing, the team checks two things:
+Label each line: **Goal**, **Scope**, **FR**, **NFR** or **Constraint**.
 
-**1 — Does every requirement trace back to the problem or a real risk?**
-A requirement with no link — like *"tells jokes to keep applicants engaged"* — is a nice idea that does not solve the problem. It goes on a "maybe later" list.
+1. "Replies within 5 seconds"
+2. "Does not give medical advice"
+3. "Unanswered calls under 2 in 10"
+4. "Sends a confirmation with the token number"
+5. "Must run on WhatsApp"
 
-**2 — Does every part of the problem have at least one requirement?**
-If "applicants give up after waiting" had no requirement linked to it, that part of the problem would not be solved.
+*Answers:* 1. NFR · 2. Scope (out) · 3. Goal · 4. FR · 5. Constraint
 
-This is the same idea as the traceability matrix from **Deriving Tests from Acceptance Criteria** — just pointing backwards, from requirements to the problem.
+---
+
+## Final Check: Traceability
+
+**Traceability** means every requirement links back to the problem or a risk:
+
+| Requirement | Traces to |
+|---|---|
+| FR-01, FR-02, NFR-01 | Patients can't get through |
+| FR-04 | Wasted trips |
+| FR-06, FR-07, FR-08, NFR-02 | Risks found in Step 4 |
+
+Two rules:
+
+- A requirement that traces to **nothing**, like *"sends health tips every morning"*, goes on a "maybe later" list
+- Every part of the problem needs **at least one** requirement
 
 ---
 
 ## Quick Recap
 
-- A problem statement says what is wrong; requirements say what to build
-- Climb the translation ladder: problem → goals → scope → requirements → constraints
-- Turn "better" into SMART goals, with today's number and a target
-- Write what is out of scope as clearly as what is in scope
-- Turn each part of the problem into at least one requirement
-- Look for hidden requirements by asking what could go wrong and who else is affected
-- Check that every requirement traces back to the problem — and every part of the problem has a requirement
+- Climb the ladder: **problem → goals → scope → requirements → constraints**
+- Goals need numbers: **today, target, deadline**
+- **FR** = what it does. **NFR** = how well it does it
+- Write what's **out** of scope, not just what's in
+- Find **hidden** requirements: what could go wrong, and who could be harmed?
+- Every requirement **traces** back to the problem or a risk
 
-> **Interview tip:** If asked how you turn a business problem into requirements, describe the steps: measurable goals first, then clear scope — including what is out of scope — then requirements linked to each part of the problem. Mention finding hidden requirements, such as an admissions assistant that must never promise a place. That shows you think about risk, not just features.
+> **Interview tip:** Describe turning a problem into SMART goals, clear scope, then functional and non-functional requirements linked to the problem. Then mention hidden ones, like a clinic assistant that must never give medical advice and must redirect emergencies immediately. That shows you think about risk, not just features.
 
 ---
 
 ## What Is Next
 
-The team now has goals, scope, requirements and constraints. The next topic puts them together into **one complete spec** for the admissions assistant — with acceptance criteria and tests — as a full worked example.
+The team now has goals, scope, requirements and constraints, spread across notes and tables. The next topic puts them into **one complete spec**, with acceptance criteria: the **worked example**.

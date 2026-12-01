@@ -2,143 +2,117 @@
 
 ---
 
-**Greenfield College** is a mid-sized college that admits around 1,200 new students every year. Two months before application season opens, the principal sends the team a short message:
+## Start Here: The Request
 
-*"Every university website has an AI chatbot now. We need one too. Can you build it before admissions open?"*
+**CityCare Clinic** is a busy neighbourhood clinic with four doctors. One morning, the clinic manager sends the team a message:
 
-It would be easy to start straight away — pick a model, write some instructions, put a chat box on the admissions page.
+> *"Every hospital has an app now. We need an AI app too. Can you build it in two months?"*
 
-But a spec written from this message would say: *"Build a chatbot."* That tells nobody what the chatbot should do, who it is for, or how anyone will know it worked.
+**Quick question:** what would you do first?
 
-So before writing anything, the team asks one question:
+- **A.** Choose an AI model and start building
+- **B.** Design the app's screens
+- **C.** Find out what problem the app should solve
 
-**"What problem is the chatbot supposed to solve?"**
+*Answer:* **C.** A spec written from this message would just say *"Build an AI app."* That tells nobody what it should do, who it's for, or how we'll know it worked.
 
 ---
 
 ## People Ask for Solutions, Not Problems
 
-Most requests arrive as a **solution** — "build a chatbot", "add a dashboard", "use AI". The **problem** behind it is often hidden, even from the person asking.
+Most requests arrive as a **solution**: *"build an app"*, *"add a chatbot"*, *"use AI"*. The real **problem** is hidden behind it.
 
-Think of a patient who walks into a clinic and says: *"Give me antibiotics."*
+It's like a patient walking in and saying *"Give me antibiotics."* A good doctor first asks about the **symptoms**. The patient might need something completely different.
 
-A good doctor does not just write the prescription. They ask: *"What are your symptoms? How long have you had them?"* The patient may need antibiotics — or something completely different.
-
-The team's job is the same. The principal asked for a chatbot. The team needs to find out what is actually wrong.
+The team should act like that doctor.
 
 ---
 
-## Ask "Why?" Until You Reach the Real Problem
+## Play Detective: The 5 Whys
 
-A simple technique is to keep asking **"why?"** — usually about five times. This is often called the **5 Whys**.
+Keep asking **"Why?"** until you reach the real cause:
 
 ```text
-"We need a chatbot."
-   WHY?  → "The admissions office can't keep up with enquiries."
-   WHY?  → "In application season, they get 3,000 emails a month."
-   WHY?  → "8 in 10 emails ask the same things — eligibility,
-            fees, deadlines, documents."
-   WHY?  → "Applicants can't find the answers on the website."
-   WHY?  → "The information is spread across 12 PDFs, and some
-            of them are out of date."
+"We need an AI app."
+  WHY? → The reception desk is overloaded.
+  WHY? → The phone rings about 400 times a day.
+  WHY? → Patients call to ask which doctor is in, what time,
+         and to book or cancel appointments.
+  WHY? → They can't find this anywhere else.
+  WHY? → Doctor timings live only in a paper register at the
+         front desk, and they change often.
 ```
 
-The principal asked for a chatbot. The real problem is: **applicants cannot quickly find accurate admissions information — so they email, wait, and some give up.**
+**The real problem:** patients can't easily find **correct doctor timings** or **book an appointment** without getting through on a busy phone line.
 
-That changes what needs to be built. A chatbot that chats about anything would not fix this. What Greenfield needs is a way for applicants to get **correct, up-to-date admissions answers, fast**.
+That changes everything. A general "AI app" won't fix it. CityCare needs patients to get **correct timings and bookings, quickly**.
 
 ---
 
-## Check the Problem With Facts
+## Check It With Facts
 
-A "why" chain is a good start, but each answer could be a guess. The team checks them with three kinds of evidence:
+Each "why" could be a guess. So the team checks:
 
-| Source | What the team does | What they find |
-|---|---|---|
-| **Data** | Reads last year's admissions emails and reply times | 3,000 emails a month at peak; 80% are repeat questions; average reply takes **4 days** |
-| **People** | Talks to admissions staff and five first-year students who applied last year | "I emailed about the fee and heard back after a week. I'd already applied somewhere else." |
-| **Process** | Tries to find the fee for B.Sc Computer Science on the website | Takes 11 minutes across 3 PDFs — and two PDFs show **different** fees |
+| Check | What they found |
+|---|---|
+| **Data**: the phone log | About 400 calls a day; **6 in 10** calls between 9 and 11 am go **unanswered**; **7 in 10** calls ask the same few things |
+| **People**: receptionists and patients | *"I called five times and gave up. I just came and waited two hours."* |
+| **Try it yourself**: call to book an appointment | 20 minutes of trying, then a **busy tone** |
 
-The data also shows something the principal had not mentioned: of the applicants who waited more than 3 days for a reply, **1 in 5 never applied**.
-
-Now the problem is not just a story — it has numbers behind it. And the team has found a second problem hiding inside the first: some of the information itself is wrong.
+And one surprise: about **1 in 10** patients arrive on a day **their doctor isn't in**. A wasted trip, often for someone who is unwell.
 
 ---
 
 ## Write a Problem Statement
 
-The team sums up what they learned in a **problem statement** — a short description of the problem, with no solution in it.
+A **problem statement** describes the problem only. No solution.
 
-A good problem statement answers four questions:
-
-| Question | Greenfield answer |
+| Ask | CityCare's answer |
 |---|---|
-| **Who** has the problem? | Students applying to Greenfield College, and the admissions staff answering them |
-| **What** is the problem? | Applicants can't quickly find accurate admissions information, so they email and wait |
-| **Why** does it matter? | Replies take 4 days; 1 in 5 applicants who wait more than 3 days never apply |
-| **How** will we know it is better? | Applicants get answers faster, fewer repeat emails, fewer applicants lost |
+| **Who** has the problem? | Patients, and the receptionists answering them |
+| **What** is it? | Patients can't easily get correct timings or book an appointment |
+| **Why** does it matter? | Most morning calls go unanswered; 1 in 10 patients make a wasted trip |
+| **How** will we know it's better? | Fewer unanswered calls, fewer wasted trips, quicker bookings |
 
-Put together:
-
-```text
-PROBLEM STATEMENT
-Students applying to Greenfield College cannot quickly find
-accurate information about eligibility, fees, deadlines and
-documents. The information is spread across 12 PDFs, some out
-of date. In peak season the admissions office receives 3,000
-emails a month, 80% of them repeat questions, and replies take
-4 days. 1 in 5 applicants who wait more than 3 days never apply.
-We want applicants to get accurate answers faster.
-```
-
-Notice what is **not** in it: the word "chatbot". A problem statement describes the problem only. Choosing the solution comes next.
+Notice: the word **"app"** isn't there.
 
 ---
 
-## Keep the Problem and the Solution Apart
+## Now Compare Solutions
 
-Once the problem is clear, the team can look at more than one solution:
+With the problem clear, the team lists options:
 
-- **One clear admissions page** with all the information in one place, kept up to date
-- **Extra temporary staff** during application season
-- An **AI admissions assistant** that answers applicants' questions from the official information, any time of day
+- **A second receptionist** for the morning rush
+- **One up-to-date doctor schedule**, online, instead of the paper register
+- An **AI assistant on WhatsApp** that tells patients the timings and books or cancels appointments, any time
 
-The principal's chatbot idea is still on the list — but now as **one option for a known problem**, not as the starting point.
+They choose the **WhatsApp assistant plus the online schedule**. The schedule is a quick win on its own, and it gives the assistant **one trusted source**. Without it, the assistant would just be guessing from an old register.
 
-The team and the principal agree on the AI admissions assistant — **plus** the single admissions page. The page is a quick win on its own, and it also becomes the one trusted source the assistant answers from. Without it, the assistant would be answering from 12 PDFs that disagree with each other.
-
-If the team had built the general chatbot they were first asked for, it would have spent a season repeating out-of-date fees — confidently.
+And WhatsApp, not a new app? Most patients **already use it**. Asking an unwell, elderly patient to download a new app is another problem.
 
 ---
 
-## Common Slips
+## Your Turn (3 minutes)
 
-**Building exactly what was asked**
-The request is a starting point, not the spec.
+The college librarian says: *"We need an app for the library."*
 
-**Jumping to technology**
-"Which AI model should we use?" is a question for later. First: what is the problem?
+Write down **three "Why?" questions** you'd ask, and **one fact** you'd want to check.
 
-**No numbers**
-"Too many emails" cannot be measured. "3,000 a month, 80% repeats, 4-day replies" can.
-
-**Only talking to the person who asked**
-The admissions staff and last year's applicants knew things the principal did not.
+*Example:* "Why? What's difficult for students today?" → maybe they can't tell if a book is available. Check: how many students ask at the desk each day?
 
 ---
 
 ## Quick Recap
 
-- Requests usually arrive as solutions; find the problem behind them first
-- Ask "why?" repeatedly — the 5 Whys — until you reach the real cause
-- Check the answers with data, people and the actual process
-- Write a problem statement: who, what, why it matters, and how you'll know it's better — with no solution in it
-- Keep the problem and the solution apart, so you can compare more than one solution
+- Requests arrive as **solutions**. Find the **problem** first
+- Ask **"Why?"** until you reach the real cause, then **check it with facts**
+- A problem statement has **no solution** in it
+- Only then compare solutions, and think about **who** will use it
 
-> **Interview tip:** If asked what you do when a stakeholder asks for a specific feature, say you start by finding the problem behind the request. Describe asking "why?" until you reach the root cause, then checking it with data and the people affected. A short example — a "chatbot" request that turned out to be applicants unable to find accurate information — shows you solve the right problem, not just the one you were handed.
+> **Interview tip:** If a stakeholder asks for a specific feature, say you'd first find the problem behind it by asking "why?" and checking with data and the people affected. For example, an "AI app" request that turned out to be patients unable to get through on the phone or find correct doctor timings.
 
 ---
 
 ## What Is Next
 
-The team now knows the real problem. Next, they need to turn it into something a developer can build and a tester can check. The next topic covers **translating the problem into requirements**.
+The team now knows the real problem. But a developer can't build from a problem statement alone. The next topic turns it into clear, checkable requirements: **translating to requirements**.
