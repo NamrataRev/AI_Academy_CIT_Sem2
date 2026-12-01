@@ -30,7 +30,20 @@ Missing values are not always blank. Look out for these too:
 | A placeholder word | "NA", "N/A", "none", "unknown", "-" |
 | A fake number | 0, -1 or 999 typed in to fill a gap |
 
-The fake numbers are the most dangerous. A 0 looks like real data — so nobody notices it is actually "missing".
+The fake numbers are the most dangerous. A 0 looks like real data — so nobody notices it is actually "missing". A made-up number used to mean "missing", like 999 or -1, is called a **sentinel value**.
+
+### What missing looks like in code
+
+Tools show "missing" in their own way. You'll see these words often:
+
+| Where | Shown as | Example |
+|---|---|---|
+| Databases (SQL) | `NULL` | `WHERE attendance IS NULL` |
+| Python | `None` | `attendance = None` |
+| pandas | `NaN` ("not a number") | `df["attendance"].isna()` finds them |
+| JSON | `null` | `"attendance": null` |
+
+All of them mean the same thing: **no value here**. They're different from 0, and from an empty piece of text.
 
 ---
 
@@ -48,6 +61,20 @@ The team looks at the 96 students and finds three different reasons:
 
 Notice the second row. If all the missing values come from **one group**, filling or deleting them affects that group more than anyone else. Section B would be treated unfairly — without anyone meaning to.
 
+### The formal names
+
+Data teams describe **why** data is missing with three standard terms. You'll hear them in interviews:
+
+| Term | Means | Example |
+|---|---|---|
+| **MCAR**: missing completely at random | The gap has nothing to do with anything in the data | A teacher forgot, for no particular reason |
+| **MAR**: missing at random | The gap is linked to **something else you can see** in the data | All the gaps are in Section B |
+| **MNAR**: missing not at random | The gap is linked to **the missing value itself** | Students who rarely attend are the ones whose attendance doesn't get entered |
+
+**MNAR is the most dangerous.** The data hides exactly the students the AI is meant to find. Filling those gaps with the class average would make struggling students look normal.
+
+The 6 students who left are a separate case: the value isn't really missing, because there's **nothing to record**. This is sometimes called **not applicable**.
+
 ---
 
 ## Ways to Handle Missing Values
@@ -63,6 +90,20 @@ There is no single right answer. Here are the main options:
 | **Ask** | Check with the person who owns the data | The reason is unclear | Slower |
 
 **Never fill with 0 (or any number) unless 0 is actually true.** That was the first mistake.
+
+### Imputation
+
+Filling a missing value with an estimate is called **imputation**. The common types:
+
+| Type | Fills with | Use for |
+|---|---|---|
+| **Mean** imputation | The average | Numbers with no extreme values |
+| **Median** imputation | The middle value | Numbers that may have extreme values; less affected by them |
+| **Mode** imputation | The most common value | Categories, like section or gender |
+
+Imputation is always a **guess**. It's fine for a few random gaps (MCAR). It's risky when gaps are MNAR, because the guess hides the real pattern.
+
+Removing every row that has a missing value is called **dropping** rows. In pandas, it's `df.dropna()`, which is quick to type and easy to misuse.
 
 ---
 
@@ -89,18 +130,34 @@ Sometimes you can't find the real value and must fill it in. When you do, **add 
 
 This matters for AI. If the AI flags a student based on an **estimated** value, a teacher should know to double-check.
 
+A yes/no column like "Attendance filled?" is called a **missing-value indicator** (or **flag**).
+
+---
+
+## Key Terms
+
+| Term | Meaning |
+|---|---|
+| **Missing value** | An empty spot where data should be |
+| **NULL / None / NaN** | How databases, Python and pandas show "no value" |
+| **Sentinel value** | A made-up number used to mean "missing", like 999 or -1 |
+| **MCAR / MAR / MNAR** | Missing completely at random / linked to something else you can see / linked to the missing value itself |
+| **Imputation** | Filling a missing value with an estimate: mean, median or mode |
+| **Dropping rows** | Removing records that have missing values |
+| **Missing-value indicator** | A yes/no column showing which values were filled in |
+
 ---
 
 ## Quick Recap
 
-- Missing values can be blank, a word like "NA", or a fake number like 0
-- Always ask **why** it is missing before deciding what to do
+- Missing values can be blank, a word like "NA", or a fake number like 0 (a **sentinel value**). In code, look for **NULL**, **None** and **NaN**
+- Always ask **why** it is missing before deciding what to do: **MCAR**, **MAR** or **MNAR**
 - If missing values all come from one group, any fix affects that group unfairly
-- Options: find the real value, remove the row, fill with a typical value, flag it, or ask
+- Options: find the real value, remove the row (**drop**), fill with a typical value (**impute**), flag it, or ask
 - Never fill with 0 unless 0 is true
-- Mark any value you fill in, so it can be checked later
+- Mark any value you fill in with a **missing-value indicator**, so it can be checked later
 
-> **Interview tip:** If asked how you handle missing data, don't jump to "fill with the average". Say you first find out why it's missing — random, from one group, or meaningful — and choose the fix from there, marking any filled values.
+> **Interview tip:** If asked how you handle missing data, don't jump to "fill with the average". Say you first find out why it's missing — MCAR, MAR or MNAR — and choose the fix from there: recover the real value where possible, impute with the median only for random gaps, and add a missing-value indicator for anything filled in. Mention that MNAR is the most dangerous, because imputing hides exactly the cases you care about.
 
 ---
 

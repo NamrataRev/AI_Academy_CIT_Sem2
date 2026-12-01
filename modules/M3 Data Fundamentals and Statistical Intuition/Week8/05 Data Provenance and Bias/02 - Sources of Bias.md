@@ -46,6 +46,11 @@ Some groups are **missing** or **too few** in the data, so the AI learns little 
 
 **Real example:** Pulse oximeters, tested mostly on people with lighter skin.
 
+**Related terms you'll hear:**
+
+- **Sampling bias** (or **selection bias**): the gap comes from **how the data was gathered**. *Example:* a survey about college life sent only through the online portal misses students who rarely use it, often the ones with the least internet access
+- **Survivorship bias**: looking only at the cases that "made it through". *Example:* studying only students who finished the year, and missing everyone who dropped out, exactly the students the AI should help
+
 ### 3 — Measurement bias
 
 The **way** data is collected works differently for different groups.
@@ -58,11 +63,17 @@ The **answers** the AI learns from — the "labels" — reflect someone's judgem
 
 **Sunrise example:** Teacher comments are used as a signal. Some teachers write long, detailed comments; others write two words. And comments in Hindi were broken by encoding errors, as you saw in **Outliers and Encoding Errors**. Students of some teachers are described much more fully than others.
 
+Strictly speaking, teacher comments are **features**: information the AI looks at (from **Garbage In, Garbage Out**). The **labels** are the answers it learns from, like *"needed support: yes"* for past students. The same problem hits labels hardest: if one teacher marks "needs support" far more readily than another, the AI learns two different standards as if they were one.
+
+Adding labels to data is called **labelling** or **annotation**, and the people who do it are **labellers** or **annotators**. In Week 9 (**Labelling**), you'll learn how to write labelling guidelines and measure whether labellers agree.
+
 ### 5 — Proxy bias
 
 The AI uses something that **stands in** for what you really care about — but the stand-in is linked to a group.
 
 **Sunrise example:** Someone suggests using **"pays fees in instalments"** as a signal of stress. But paying in instalments mostly reflects **family income** — not how a student is doing academically. The AI would flag students for being less well-off.
+
+A signal like this is called a **proxy variable**. Proxies are most harmful when they stand in for a **protected (or sensitive) attribute**: a characteristic people must not be treated unfairly for, like gender, caste, religion, disability or family income. Removing the protected attribute from the data doesn't help if a proxy still carries it.
 
 **Real example:** In a well-known 2019 study published in *Science*, a US hospital algorithm used **past healthcare spending** as a stand-in for **how sick a patient was**. Because less money had historically been spent on Black patients with the same health needs, the algorithm judged them as healthier than they were — and they were offered extra care much less often.
 
@@ -90,13 +101,33 @@ The bus students' attendance was **valid, complete, consistent and unique**. It 
 
 That's why bias needs its own checks — the subject of the next topic.
 
+When bias in data leads an AI to make unfair decisions, the result is often called **algorithmic bias** or **AI bias**.
+
+---
+
+## Key Terms
+
+| Term | Meaning |
+|---|---|
+| **Bias in data** | Data treating some groups differently from reality, so decisions based on it are unfair |
+| **Historical / representation / measurement / label / proxy bias** | The five common sources: an unfair past, missing groups, uneven collection, uneven judgements, stand-in signals |
+| **Sampling (selection) bias** | Bias from how the data was gathered |
+| **Survivorship bias** | Looking only at the cases that made it through |
+| **Labelling / annotation** | Adding the "answers" an AI learns from; done by labellers or annotators |
+| **Proxy variable** | A signal that stands in for something else, often a protected attribute |
+| **Protected (sensitive) attribute** | A characteristic people must not be treated unfairly for, like gender, caste or religion |
+| **Feedback bias** | Bias that grows because the AI's decisions shape its future data |
+| **Algorithmic (AI) bias** | Unfair decisions made by an AI, often because of biased data |
+
 ---
 
 ## Quick Recap
 
 - Bias in data means some groups are treated differently in a way that doesn't reflect reality
 - It's usually not intentional — it comes from history, timetables, forms and habits
-- Five common sources: historical, representation, measurement, label and proxy bias
+- Five common sources: historical, representation, measurement, label and proxy bias. Watch for **sampling** and **survivorship** bias too
+- **Labels** set by people (**annotation**) carry their judgements, uneven or not
+- **Proxy variables** can carry a **protected attribute** even after it's removed
 - Feedback bias can make it grow over time
 - A biased dataset can pass every data quality check — cleaning alone doesn't remove bias
 

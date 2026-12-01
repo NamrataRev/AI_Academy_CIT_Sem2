@@ -30,6 +30,8 @@ Think of buying medicine. You check the brand, the batch number and the expiry d
 
 Data is the same. If you don't know where it came from, you can't trust it — or legally use it.
 
+You'll also hear a closely related term, **data lineage**: the step-by-step path data takes, from its source through every change, to where it's used. Provenance focuses on **where data came from**; lineage traces **every step it went through**. Your cleaning log from **Pipeline Stages** is a simple record of lineage.
+
 ---
 
 ## Six Questions to Ask About Any Dataset
@@ -45,19 +47,43 @@ Data is the same. If you don't know where it came from, you can't trust it — o
 
 If you can't answer these questions, **don't use the data**.
 
+**"Free to download" doesn't mean "free to use".** Public datasets usually come with a **data licence**: the terms that say how you may use them. Some allow any use; some say *"research only"* or *"non-commercial use only"*; some require you to credit the source. Always read the licence before using a dataset, especially in a product.
+
 ---
 
 ## Personal Data: Extra Care
 
-**Personal data** is any information that can identify a person — directly or when combined with other details.
+**Personal data** is any information that can identify a person — directly or when combined with other details. In companies, you'll often hear it called **PII**: **personally identifiable information**.
 
-| Clearly personal | Personal when combined |
+| Clearly personal (direct identifiers) | Personal when combined (quasi-identifiers) |
 |---|---|
 | Name, phone number, email, home address | Roll number + class + birthday |
 | Aadhaar or ID numbers | Photo + college name |
 | Photos and voice recordings | Marks + section + gender, in a small class |
 
+Details that don't identify anyone alone, but can when **combined**, are called **quasi-identifiers**. They're easy to miss.
+
 Some personal data is especially **sensitive** — like health, family income, religion or caste — because it can be used to treat people unfairly.
+
+### Removing or hiding personal data
+
+There are four common ways to protect personal data. They're **not** the same:
+
+| Method | What it does | Example | Can it be traced back to the person? |
+|---|---|---|---|
+| **Removal** | Delete the column completely | Drop the phone number column | No, the detail is gone |
+| **Masking** | Hide part of a value | 98XXXXXX10 | Partly; some of it is still visible |
+| **Pseudonymisation** | Replace the identity with a code, and keep the code list separately | Student's name → "STU-0417" | **Yes**, by anyone with the code list |
+| **Anonymisation** | Change the data so nobody can identify anyone, even by combining details | Report only class averages, never individual rows | No, if done properly |
+
+Two things to remember:
+
+- **Pseudonymised data is still personal data.** Anyone with the code list can identify people, so it needs the same protection. Under laws like the GDPR, it still counts as personal data
+- **True anonymisation is harder than it looks.** Removing names isn't enough if quasi-identifiers remain. In a class of 30, *"female, section C, marks 91"* may point to one student
+
+Sunrise College's pipeline uses **removal** for phone numbers, addresses and parent names, because the AI doesn't need them at all.
+
+Another option is **synthetic data**: made-up records that follow the same patterns as the real ones, with no real person in them. You'll meet it in Week 11.
 
 ### What the law expects
 
@@ -68,10 +94,12 @@ The details are for legal experts. But a few core ideas appear in almost every d
 | Idea | What it means | Sunrise College example |
 |---|---|---|
 | **Consent** | People should agree to how their data is used | Students are told their records are used to offer support |
-| **Purpose** | Use data only for the reason it was collected | Marks collected for teaching can't be sold to a coaching centre |
-| **Only what's needed** | Collect and use the minimum data | The AI doesn't need phone numbers — so it doesn't get them |
-| **Keep it safe** | Protect data from leaks | No pasting student records into outside tools |
-| **Don't keep it forever** | Delete data when it's no longer needed | Records of students who left are removed after the set period |
+| **Purpose** (*purpose limitation*) | Use data only for the reason it was collected | Marks collected for teaching can't be sold to a coaching centre |
+| **Only what's needed** (*data minimisation*) | Collect and use the minimum data | The AI doesn't need phone numbers — so it doesn't get them |
+| **Keep it safe** (*security*) | Protect data from leaks | No pasting student records into outside tools |
+| **Don't keep it forever** (*retention limits*) | Delete data when it's no longer needed | Records of students who left are removed after the set period |
+
+The names in brackets are the formal terms you'll see in policies and interviews.
 
 This is why the pipeline in **Pipeline Stages** removes personal details the AI doesn't need — **every time**.
 
@@ -97,6 +125,8 @@ Owner:         Exam office
 
 When someone asks *"Where did this number come from?"* — months from now — the answer is written down.
 
+The **Owner** line names the **data owner**: the person or team responsible for the dataset, who decides who may use it and answers questions about it.
+
 ---
 
 ## What the Team Decides
@@ -110,17 +140,36 @@ The team also writes one more line into their spec: **"The AI uses only data wit
 
 ---
 
+## Key Terms
+
+| Term | Meaning |
+|---|---|
+| **Data provenance** | Where a dataset came from, how it was collected, and what has happened to it |
+| **Data lineage** | The step-by-step path data takes, through every change, to where it's used |
+| **Data licence** | The terms that say how a dataset may be used |
+| **PII** | Personally identifiable information: any data that can identify a person |
+| **Quasi-identifiers** | Details that identify someone only when combined, like class + birthday |
+| **Masking** | Hiding part of a value, like 98XXXXXX10 |
+| **Pseudonymisation** | Replacing identities with codes. Still personal data, because the code list can reverse it |
+| **Anonymisation** | Changing data so nobody can be identified, even by combining details |
+| **Data minimisation** | Collecting and using only the data you really need |
+| **Datasheet / data card** | A short provenance record that comes with a dataset |
+| **Data owner** | The person or team responsible for a dataset |
+
+---
+
 ## Quick Recap
 
-- Data provenance is the story of a dataset: where it came from, how it was collected and what has changed since
+- Data provenance is the story of a dataset: where it came from, how it was collected and what has changed since. **Lineage** traces every step it went through
 - Ask six questions: who, how, when, what changed, are we allowed, and is there personal data?
-- If you can't answer them, don't use the data
-- Personal data can identify someone directly or in combination; sensitive data needs even more care
-- India's DPDP Act and laws like the GDPR share core ideas: consent, purpose, only what's needed, keep it safe, don't keep it forever
+- If you can't answer them, don't use the data. "Free to download" isn't "free to use": check the **licence**
+- Personal data (**PII**) can identify someone directly or through **quasi-identifiers**; sensitive data needs even more care
+- Removal, masking, pseudonymisation and anonymisation are different. **Pseudonymised data is still personal data**
+- India's DPDP Act and laws like the GDPR share core ideas: consent, purpose limitation, data minimisation, security and retention limits
 - Never paste personal data into tools that aren't approved for it
-- Keep a short provenance record for every dataset
+- Keep a short provenance record for every dataset, with a named **data owner**
 
-> **Interview tip:** If asked how you'd decide whether a dataset can be used, talk about provenance — who collected it, how, when, what's changed, and whether you have permission. Mention personal data and data protection principles like purpose limitation and data minimisation. Refusing a "free" dataset with unknown origin shows good judgement.
+> **Interview tip:** If asked how you'd decide whether a dataset can be used, talk about provenance — who collected it, how, when, what's changed, whether you have permission, and what its licence allows. Mention PII and data protection principles like purpose limitation and data minimisation, and explain the difference between pseudonymisation and anonymisation. Refusing a "free" dataset with unknown origin shows good judgement.
 
 ---
 

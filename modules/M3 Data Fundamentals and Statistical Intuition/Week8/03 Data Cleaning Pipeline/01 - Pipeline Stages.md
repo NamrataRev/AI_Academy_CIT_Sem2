@@ -26,6 +26,10 @@ A pipeline is a recipe for your data:
 - **Same order** every time
 - **Same result** for the same data — no matter who runs it
 
+Getting the same result every time is called **reproducibility**. It's what lets the team compare this month with last month.
+
+A cleaning pipeline is one kind of **data pipeline**: any set of steps that moves data from where it starts to where it's used. Every AI system that uses data has one, even if nobody calls it that.
+
 ---
 
 ## The Five Stages
@@ -39,6 +43,8 @@ A pipeline is a recipe for your data:
 ### Stage 1 — Collect
 
 Get the raw data and **keep the original exactly as it is**. Never edit the original file — always work on a copy.
+
+Bringing data into your system is called **data ingestion**. The untouched original is called **raw data**.
 
 *Why:* if a cleaning step goes wrong, you can always start again.
 
@@ -72,6 +78,47 @@ Run the scorecard **again**, and compare with the targets. Did every number impr
 Save the clean data as a **new file**, plus a short **cleaning log**: what was changed, how many rows, and why.
 
 *Why:* anyone using the data later can see exactly what was done to it.
+
+### Where the data lives along the way
+
+Many teams keep data in three **layers**, so each version is kept separately:
+
+```text
+RAW          →   STAGING            →   CLEAN (or "processed")
+As received      Being worked on        Checked and ready to use
+Never edited     Can be thrown away     What the AI uses
+```
+
+In a small project, these are just three folders. In a company, the clean data is usually loaded into a **data warehouse**: a database of organised tables, built for reports and analysis. Some teams also keep a **data lake**: a large store that holds raw data of any kind, such as spreadsheets, documents and images, in its original form.
+
+---
+
+## The Industry Name: ETL
+
+In companies, you'll often hear data pipelines described as **ETL**:
+
+| Letter | Means | Our stages |
+|---|---|---|
+| **E** | **Extract**: take data out of its source | Collect |
+| **T** | **Transform**: change it into the shape you need | Inspect, Clean, Validate |
+| **L** | **Load**: put it where it will be used | Save |
+
+**Data transformation** is any change to the data: fixing types, removing duplicates, filling gaps, removing personal details. All of Stage 3 is transformation.
+
+You may also hear **ELT**: load the raw data into storage first, then transform it there. The steps are the same; only the order of "load" and "transform" changes. Teams with large storage systems often prefer ELT, because the raw data is always kept in one place.
+
+---
+
+## How Often Does It Run?
+
+| Type | How it works | Example |
+|---|---|---|
+| **Batch** | Runs on a schedule, on a whole set of data at once | The student spreadsheet, cleaned once a month |
+| **Streaming** | Runs on each piece of data the moment it arrives | Each chat message checked as a student sends it |
+
+The college's pipeline is **batch**: a new spreadsheet arrives each month. Most beginner projects are batch. Streaming is used when data must be handled within seconds.
+
+A batch pipeline usually runs on a **schedule**, for example on the 1st of every month at 6 am, so nobody has to remember to start it.
 
 ---
 
@@ -122,19 +169,40 @@ Rows in: 1,200          Rows out: 1,158
 
 Next month, anyone can run the same steps — and compare the two logs.
 
+The log is also part of the data's **lineage**: its full history, from where it came from to every change made to it. You'll see more on this in **Data Provenance**.
+
+---
+
+## Key Terms
+
+| Term | Meaning |
+|---|---|
+| **Data pipeline** | A set of steps that moves data from its source to where it's used |
+| **Data source** | Where the data comes from: a spreadsheet, a form, an app, a database |
+| **Data ingestion** | Bringing data into your system |
+| **Raw data** | The original data, exactly as received, never edited |
+| **Data transformation** | Any change to the data: fixing, cleaning, reshaping |
+| **ETL / ELT** | Extract, Transform, Load: the common name for data pipelines. ELT loads first, then transforms |
+| **Raw / staging / clean layers** | Separate copies of the data: as received, being worked on, and ready to use |
+| **Data warehouse / data lake** | A warehouse holds organised, clean tables for analysis; a lake holds raw data of any kind |
+| **Batch / streaming** | Processing data in scheduled groups, or each item as it arrives |
+| **Scheduling** | Running a pipeline automatically at set times |
+| **Reproducibility** | Getting the same result every time the pipeline runs on the same data |
+| **Data lineage** | The full history of the data: where it came from and every change made to it |
+
 ---
 
 ## Quick Recap
 
 - Cleaning by hand, from memory, gives different results each time
-- A pipeline is a fixed set of steps, in a fixed order — like a recipe
-- Five stages: collect, inspect, clean, validate, save
-- Never edit the original data — always work on a copy
+- A pipeline is a fixed set of steps, in a fixed order — like a recipe — so results are **reproducible**
+- Five stages: collect, inspect, clean, validate, save. In industry terms, this is **ETL**: extract, transform, load
+- Never edit the **raw data** — always work on a copy, and keep raw, staging and clean data separate
 - The order of cleaning steps matters: make data readable and consistent first, then fix errors
 - Remove personal details the AI doesn't need, as a fixed step
 - Keep a cleaning log every time
 
-> **Interview tip:** If asked how you clean data, describe a repeatable pipeline — collect, inspect, clean, validate, save — rather than one-off fixes. Mention keeping the raw data untouched, the order of cleaning steps, and a cleaning log, so results can be compared over time.
+> **Interview tip:** If asked how you clean data, describe a repeatable data pipeline — collect, inspect, clean, validate, save, or in ETL terms, extract, transform, load — rather than one-off fixes. Mention keeping the raw data untouched, the order of cleaning steps, whether it runs in batches or as a stream, and a cleaning log, so results are reproducible and can be compared over time.
 
 ---
 

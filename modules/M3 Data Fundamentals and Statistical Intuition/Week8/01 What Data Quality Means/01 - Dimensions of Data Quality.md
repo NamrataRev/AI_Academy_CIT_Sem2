@@ -34,6 +34,30 @@ Data comes in two broad kinds:
 
 Most AI data has **both**. Structured data usually lives in a spreadsheet or a file like a CSV. Unstructured data is written text, photos or recordings. Quality problems can hide in either.
 
+There's also a middle kind, **semi-structured** data: it has labels, but not fixed rows and columns. JSON, which you'll use in Week 12, is an example.
+
+### The words for each part
+
+A whole collection of data, like the student spreadsheet, is called a **dataset**. Inside it:
+
+```text
+                 FIELD (column)
+                     ↓
+        roll_no   section   marks   attendance
+RECORD →  114       C         45       88%        ← one VALUE: 45
+(row)     237       A         72       91%
+```
+
+| Term | Also called | Means | Example |
+|---|---|---|---|
+| **Record** | Row | Everything about **one** thing | One student |
+| **Field** | Column, attribute | **One kind** of information, for every record | Marks |
+| **Value** | Cell | **One** piece of information | 45 |
+
+The **schema** is the plan for the dataset: which fields it has, what type each one is, and what values are allowed. You'll use a schema to check data in **Validating Cleaned Data**.
+
+**Metadata** is **data about the data**: who collected it, when, what each column means, what units are used. For example: *"attendance: percentage of classes attended this month, entered by class teachers."* Without metadata, nobody knows whether attendance 85 means 85% or 85 days.
+
 ---
 
 ## What "Good Quality" Means
@@ -94,15 +118,32 @@ Less important:  Consistency of how teachers' comments are written
 
 ---
 
+## Key Terms
+
+| Term | Meaning |
+|---|---|
+| **Dataset** | A collection of data, like a spreadsheet of student records |
+| **Structured / unstructured / semi-structured** | Rows and columns / free text, images, audio / labelled but flexible, like JSON |
+| **Record (row)** | Everything about one thing, like one student |
+| **Field (column, attribute)** | One kind of information, like marks |
+| **Value** | One piece of information, like 45 |
+| **Schema** | The plan for a dataset: its fields, their types and allowed values |
+| **Metadata** | Data about the data: who collected it, when, and what each field means |
+| **Data quality** | Whether data is fit for the purpose it will be used for |
+| **Data quality dimensions** | Accuracy, completeness, consistency, validity, timeliness, uniqueness |
+
+---
+
 ## Quick Recap
 
-- Data can be structured (rows and columns) or unstructured (text, images, audio); most AI data has both
+- Data can be structured (rows and columns), unstructured (text, images, audio) or semi-structured (like JSON); most AI data has a mix
+- A **dataset** is made of **records** (rows) and **fields** (columns). Its **schema** describes the fields; its **metadata** explains them
 - Data quality means "fit for its purpose" — always ask: good enough for what?
 - Six dimensions: accuracy, completeness, consistency, validity, timeliness, uniqueness
 - AI uses bad data without question, and gives wrong answers confidently
 - Check the dimensions that matter most for your task first
 
-> **Interview tip:** If asked what data quality means, say "fit for its purpose" — then name a few dimensions with a simple example, like an AI flagging the wrong students because marks were entered as 450 out of 100.
+> **Interview tip:** If asked what data quality means, say "fit for its purpose" — then name a few dimensions with a simple example, like an AI flagging the wrong students because marks were entered as 450 out of 100. Mention that good metadata, such as what each field means and its units, prevents many of these problems.
 
 ---
 

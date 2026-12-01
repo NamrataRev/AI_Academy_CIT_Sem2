@@ -8,6 +8,8 @@ So they write the steps as **code**. Now cleaning next month's spreadsheet takes
 
 This topic shows the same pipeline from the last topic, written in **Python** using a tool called **pandas**. You don't need to memorise the code. Focus on **what each step does** — and notice that it follows the same stages.
 
+Cleaning, converting and reshaping data with code is often called **data wrangling** (or **data munging**). In the ETL terms from **Pipeline Stages**, most of this topic is the **T: transformation**. A file of code that runs these steps from start to finish is called a **script**.
+
 ---
 
 ## Pandas Essentials
@@ -28,6 +30,8 @@ These are the only commands used in this topic:
 | `df.to_csv("file.csv")` | Saves the table as a CSV file |
 
 `df` is just a short name for "the data". You'll see it in almost every pandas example.
+
+One column taken out of a DataFrame, like `df["marks"]`, is called a **Series**. A **library** is ready-made code you can use in your own programs. Pandas is one; you install it once with `pip install pandas`.
 
 ---
 
@@ -121,6 +125,18 @@ print("Very low attendance — check, don't delete:\n",
 
 The code **lists** outliers for a person to check. It never deletes them automatically.
 
+Picking rows that match a condition, like `df[df["attendance"] < 20]`, is called **filtering**.
+
+The fixed cut-off of 20% works here because the team knows the data. To use the **IQR rule** from **Outliers and Encoding Errors** instead:
+
+```python
+q1 = df["attendance"].quantile(0.25)    # lower quartile
+q3 = df["attendance"].quantile(0.75)    # upper quartile
+iqr = q3 - q1
+flagged = df[(df["attendance"] < q1 - 1.5 * iqr) | (df["attendance"] > q3 + 1.5 * iqr)]
+print("Attendance outliers (IQR rule) — check, don't delete:\n", flagged[["roll_no", "attendance"]])
+```
+
 ### e. Remove personal details
 
 ```python
@@ -142,6 +158,8 @@ print("Validation passed. Rows:", len(df))
 `assert` means: **stop with an error if this isn't true.** If a duplicate or impossible mark slips through, the pipeline stops — instead of quietly passing bad data to the AI.
 
 For example, the 450 mark listed in step d will stop the pipeline here until it is corrected in the source data and the pipeline is run again. That is exactly what should happen.
+
+Each `assert` line is an **assertion**: a rule the data must pass. Checks like these are often called **data tests**. They work like the test cases you wrote for specs: a clear rule, pass or fail.
 
 ---
 
@@ -165,19 +183,36 @@ The clean data is saved as a **new file**. The raw file is untouched.
 | Hard to see what was done | The code **is** the record of what was done |
 | Easy to forget personal data | Removed automatically, every run |
 
-Save the code in Git alongside your other files — exactly as you did with specs in Week 7. If someone changes a cleaning rule, the change is recorded.
+Save the code in Git alongside your other files — exactly as you did with specs in Week 7. If someone changes a cleaning rule, the change is recorded. Keeping a history of every change like this is called **version control**.
+
+Because the script does the same thing every time, running it on the same raw file always gives the same clean file. That's the **reproducibility** from **Pipeline Stages**. And once it's a script, it can be **scheduled** to run automatically each month.
+
+---
+
+## Key Terms
+
+| Term | Meaning |
+|---|---|
+| **Data wrangling (munging)** | Cleaning, converting and reshaping data with code |
+| **Script** | A file of code that runs a set of steps from start to finish |
+| **Library** | Ready-made code you can use in your own programs, like pandas |
+| **DataFrame** | A table of data in pandas: rows and columns |
+| **Series** | One column of a DataFrame |
+| **Filtering** | Picking rows that match a condition |
+| **Assertion / data test** | A rule the data must pass; the pipeline stops if it fails |
+| **Version control** | Keeping a recorded history of every change to code, with a tool like Git |
 
 ---
 
 ## Quick Recap
 
-- Writing the pipeline as code makes it fast and repeatable
-- Pandas works with tables called DataFrames — like spreadsheets in code
+- Writing the pipeline as a **script** makes it fast and **reproducible**. This is **data wrangling**: the **transform** step of ETL
+- Pandas works with tables called DataFrames — like spreadsheets in code. One column is a **Series**
 - The code follows the same five stages: collect, inspect, clean, validate, save
 - Convert types carefully, and list anything that couldn't be converted
-- Flag missing values and list outliers — let a person decide; don't delete automatically
-- Use `assert` to stop the pipeline if bad data slips through
-- Keep the raw data untouched and save the cleaning code in Git
+- Flag missing values and **filter** out outliers to list them, using a fixed cut-off or the IQR rule — let a person decide; don't delete automatically
+- Use `assert` (**data tests**) to stop the pipeline if bad data slips through
+- Keep the raw data untouched and save the cleaning code in Git (**version control**)
 
 > **Interview tip:** If asked how you'd clean a dataset in Python, walk through the stages — load a copy, inspect, standardise types, deduplicate on a unique ID, flag missing values, check outliers, drop unneeded personal data, validate with assertions, and save a new file. Mentioning that you never delete outliers automatically shows good judgement.
 

@@ -18,6 +18,8 @@ Same AI. Same question. The only thing that changed was the data.
 
 And the messy list **looked just as convincing** as the clean one — neat, sorted, confident. Nobody could have told which was wrong just by reading it.
 
+How did the team know which list was right? **Teachers checked each flagged student's records by hand.** A confirmed, trusted answer like this is called **ground truth**: what is actually true, used to judge whether the AI got it right.
+
 ---
 
 ## Garbage In, Garbage Out
@@ -45,6 +47,40 @@ If an AI is trained on data with errors, it learns the errors as if they were pa
 
 ---
 
+## Two Ways Data Reaches an AI
+
+An **AI model** is the part of an AI system that has learned patterns and produces answers. Data reaches it in two ways:
+
+| Way | What it means | Example |
+|---|---|---|
+| **Training** | The model **learns** from lots of examples, before it's used | Past students' records, with whether each one later needed support |
+| **Inference** | The trained model **uses** what it learned to answer something new | This month's spreadsheet, given to the AI to flag students |
+
+The data used for learning is called **training data**. GIGO applies to both: bad training data teaches wrong lessons; bad input at inference time gives wrong answers. Sunrise College's problem was bad **input** data.
+
+### Features and labels
+
+In training data, each example has two parts:
+
+- **Features**: the information the model looks at, like marks, attendance and comments
+- **Label**: the answer it should learn to give, like "needs support: yes" or "no"
+
+If the labels are wrong, for example a student marked "no" who really needed support, the model learns the wrong answer. Labels are a common source of garbage. You'll see why in **Sources of Bias**.
+
+### Training data and test data
+
+Before an AI is used, it must be checked on examples it has **never seen**. So the data is divided in two. This is called a **train/test split**:
+
+```text
+ALL LABELLED DATA (e.g. 1,000 past students)
+   ├── TRAINING DATA  (800)  → the model learns from these
+   └── TEST DATA      (200)  → kept aside, used only to check the model
+```
+
+Like an exam: if students see the exact questions beforehand, a high score proves nothing. **Test data must never be used for training.** If it leaks in, the results look better than they really are. Week 9 calls this **leakage**. Many teams also keep a third part, a **validation set**, for adjusting the model before the final test.
+
+---
+
 ## How Each Problem Shows Up in AI Output
 
 Every data problem from this week has a matching symptom in what the AI produces:
@@ -58,7 +94,7 @@ Every data problem from this week has a matching symptom in what the AI produces
 | **Encoding errors** | Can't read some text | All Hindi comments ignored |
 | **Old data mixed in** | Uses out-of-date facts | Decisions based on last semester |
 
-You've seen this pattern before. In Week 4, the FAQ assistant gave wrong answers when the handbook was out of date. In Week 6, the admissions assistant would have quoted the wrong fees from PDFs that disagreed. **The AI was fine both times. The data it relied on wasn't.**
+You've seen this pattern before. In Week 4, the FAQ assistant gave wrong answers when the handbook was out of date. In Week 6, the clinic assistant would have given patients the wrong doctor timings if it had read them from an out-of-date paper register. **The AI was fine both times. The data it relied on wasn't.**
 
 ---
 
@@ -92,17 +128,40 @@ AI quality ≤ Data quality
 
 A better AI model can make **better use** of good data. It can't make bad data good. The quality of your data sets the **ceiling** for how good your AI can be.
 
+Focusing on improving the **data** rather than changing the model is called **data-centric AI**. Many teams find it's the quickest way to better results, and it's exactly what this week is about.
+
+---
+
+## Key Terms
+
+| Term | Meaning |
+|---|---|
+| **GIGO** | Garbage in, garbage out: output can only be as good as the input |
+| **Ground truth** | The confirmed, correct answer, used to check whether the AI got it right |
+| **AI model** | The part of an AI system that has learned patterns and produces answers |
+| **Training / inference** | Training: the model learns from examples. Inference: it uses what it learned to answer something new |
+| **Training data** | The examples a model learns from |
+| **Features / labels** | Features: the information the model looks at. Label: the answer it should learn to give |
+| **Train/test split** | Dividing data into a part to learn from and a part kept aside for checking |
+| **Test data** | Examples the model has never seen, used only to check it |
+| **Validation set** | A third part, used to adjust the model before the final test |
+| **Data-centric AI** | Improving results by improving the data, rather than the model |
+
 ---
 
 ## Quick Recap
 
 - Garbage in, garbage out: output can only be as good as the data put in
 - With AI, it's worse — AI makes bad results look convincing, repeats mistakes at scale, and can learn errors as patterns
+- Data reaches a model in two ways: **training** (learning) and **inference** (answering). Bad data harms both
+- Training data has **features** and **labels**. Wrong labels teach wrong answers
+- Check a model on **test data** it has never seen; never let test data leak into training
+- Judge results against **ground truth**
 - Every data problem has a matching symptom in AI output
 - When AI output looks wrong, check the data first, then the instructions, then the model
-- Data quality sets the ceiling for AI quality
+- Data quality sets the ceiling for AI quality. Improving the data first is **data-centric AI**
 
-> **Interview tip:** If asked why data quality matters for AI, explain that AI makes bad data look convincing — a wrong answer comes out as neat and confident as a right one. Give a simple before-and-after example, like the same AI flagging very different people when run on messy versus clean data.
+> **Interview tip:** If asked why data quality matters for AI, explain that AI makes bad data look convincing — a wrong answer comes out as neat and confident as a right one. Give a simple before-and-after example, like the same AI flagging very different people when run on messy versus clean data, checked against ground truth. Mention that bad data harms both training and inference, and that test data must be kept separate from training data.
 
 ---
 

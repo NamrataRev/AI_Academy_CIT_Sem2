@@ -31,6 +31,8 @@ The spreadsheet has **1,200 student rows**. Here is how the team measures it:
 
 Now the principal has a clear picture. The data is **not** a mess — but it is **not** "mostly fine" either. Attendance has real problems, and 36 students are counted twice.
 
+Each of these numbers is a **data quality metric**. Running counts like these across a whole dataset to see what's in it (how many rows, how much is missing, what values appear) is called **data profiling**. It's usually the first thing a data team does with any new dataset.
+
 ---
 
 ## Measuring Accuracy: Check a Sample
@@ -49,11 +51,40 @@ Compare each one with the original mark sheet
 
 You will learn more about how big a sample needs to be in **Sampling** (Week 9).
 
+### Keep the checked rows: a golden dataset
+
+The team spent time checking those 50 rows against the original mark sheets. Now they **know** the correct values for each one. Throwing that work away would be a waste.
+
+So they save the 50 checked rows, with their confirmed correct values, as a **golden dataset**: a small set of examples whose correct answers have been carefully checked and agreed. You may also hear it called a **gold standard**, a **golden set** or a **reference dataset**.
+
+```text
+GOLDEN DATASET — 50 students, checked against original mark sheets
+Roll no.   Marks (confirmed)   Attendance (confirmed)   Checked by
+S-0114     45                  88%                      Maths dept
+S-0237     72                  91%                      Maths dept
+...
+```
+
+They reuse it again and again:
+
+- **After every cleaning run**, compare the cleaned data with the golden dataset. If a row that should say 45 now says 54, something in the pipeline is wrong
+- **To check the AI**, teachers also record whether each of the 50 students really needs support. That's the **ground truth** (from **Garbage In, Garbage Out**). Run the AI on these students and compare its answers
+
+A golden dataset is only useful if you can trust it completely:
+
+| Rule | Why |
+|---|---|
+| **Checked by people who know** | A golden set with mistakes judges everything wrongly |
+| **Kept fixed** | Change it only on purpose, with a note of what and why |
+| **Kept separate** | Never use it to train the AI or to write its instructions. That's **leakage** (Week 9) |
+
+Golden datasets are used everywhere in AI. In **Week 11**, you'll build one to test a whole AI system.
+
 ---
 
 ## Set a Target for Each Column
 
-A number on its own doesn't tell you if the data is good enough. You need a **target** — and the target depends on what the data is used for.
+A number on its own doesn't tell you if the data is good enough. You need a **target**, also called a **threshold**: the minimum level that counts as good enough. The target depends on what the data is used for.
 
 Remember: quality means **fit for purpose**.
 
@@ -106,15 +137,30 @@ If a number didn't improve, the fix didn't work. If a number got **worse**, the 
 
 ---
 
+## Key Terms
+
+| Term | Meaning |
+|---|---|
+| **Data quality metric** | A number that measures one aspect of quality, like % complete |
+| **Data profiling** | Running counts across a dataset to see what's in it and what's wrong |
+| **Random sample** | Rows picked by chance, so they represent the whole dataset |
+| **Golden dataset** | A small set of examples with carefully checked, agreed correct answers, used to check data and AI. Also called a gold standard, golden set or reference dataset |
+| **Ground truth** | The confirmed correct answer for each example |
+| **Threshold (target)** | The minimum level that counts as good enough |
+| **Quality scorecard** | One table showing every quality metric against its target |
+
+---
+
 ## Quick Recap
 
-- Replace guesses like "mostly fine" with numbers
-- Each dimension can be measured as a count or a percentage
+- Replace guesses like "mostly fine" with numbers: **data quality metrics**
+- **Data profiling** measures each dimension as a count or a percentage
 - Accuracy needs a random sample checked against the original source
-- Set a target for each column, based on how the data will be used
+- Save the checked sample as a **golden dataset**, and reuse it to check the pipeline and the AI. Keep it accurate, fixed and separate
+- Set a target (**threshold**) for each column, based on how the data will be used
 - Put the results in a scorecard, and measure again after every fix
 
-> **Interview tip:** If asked how you'd check whether a dataset is usable, say you'd measure each quality dimension as a number, set targets based on how the data will be used, and check accuracy on a random sample against the original source.
+> **Interview tip:** If asked how you'd check whether a dataset is usable, say you'd profile it and measure each quality dimension as a number, set thresholds based on how the data will be used, and check accuracy on a random sample against the original source. Then mention saving that checked sample as a golden dataset, so every future cleaning run and AI version can be checked against the same trusted answers.
 
 ---
 
