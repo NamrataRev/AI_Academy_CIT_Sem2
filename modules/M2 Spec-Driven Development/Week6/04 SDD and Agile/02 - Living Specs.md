@@ -2,167 +2,167 @@
 
 ---
 
-Four sprints later, the season is going well. Applicants can check their status, see if they qualify for a scholarship and chat on WhatsApp.
+## Start Here: "Which One Is the Spec?"
 
-Then a new developer joins to work on the WhatsApp version. Their first question:
+Four sprints later, a new developer joins to build **Hindi and Tamil replies**. Their first question:
 
-*"Which one is the current spec?"*
+> *"Where's the current spec?"*
 
-Nobody can give a quick answer. There is:
+Nobody can answer quickly, because the "spec" is now spread across:
 
-- The original **spec PDF** — v1.3, from before the season started
+- The **spec document**, version 1.4, last edited two months ago
 - **User stories** for four sprints, in the team's task tool
-- A **chat thread** where the principal approved scholarship checks
-- A **notes document** explaining why the assistant asks for date of birth
+- A **WhatsApp chat** where the manager agreed to make payment links last 30 minutes instead of 15
+- An **email** from the senior doctor, adding two new emergency signs
+- A **notes file** explaining why reminders don't show the doctor's speciality on the lock screen
 
-Every piece is correct. But the spec is now spread across four places — and nobody can see the whole picture without asking around.
+Every piece is correct. But nobody can see the **whole picture** without asking five people.
 
-The team has been **updating** the spec. They have not been **keeping it in one living place**.
+On day two, the developer translates the emergency messages into Hindi, using the list in spec v1.4. That list is **missing the two new signs** from the senior doctor's email. Luckily, a tester spots it before release.
+
+The team **has** been updating the spec. They just haven't been keeping it in **one living place**.
 
 ---
 
-## What Is a Living Spec?
+## Printed Map vs Maps App
 
-A **living spec** is a spec that is kept current all the time, in one place, so that it always describes the system as it really is — and is trusted as the **single source of truth**.
-
-In **Spec Drift**, you met a printed town map that slowly went out of date. Now think of a maps app on your phone. When a road closes or a new flyover opens, the map updates. You trust it today because it was correct yesterday, and it keeps itself correct.
-
-A living spec is the maps app, not the printed map.
+In **Spec Drift**, you met a printed map that went out of date. A **maps app** is different: when a road closes, it updates. You trust it **because** it keeps itself correct.
 
 | | Static spec | Living spec |
 |---|---|---|
-| **Written** | Once, before building | Continuously, as the system changes |
-| **Lives in** | A file that gets emailed around | One shared place everyone links to |
-| **Describes** | The plan, at one moment | The system, as it is now |
-| **Changes recorded?** | Rarely | Every change — what, why, who agreed |
-| **Trusted?** | Less, over time | More, over time |
+| Written | Once, then rarely touched | Continuously, as things change |
+| Lives in | A file emailed around | **One shared place** |
+| Describes | The plan, at one moment | **The system as it is now** |
+| Trusted? | Less and less over time | **More and more over time** |
+
+A **living spec** is a spec that's **always current**, kept in **one place**, and trusted by everyone as **the** answer. This is called the **single source of truth**.
 
 ---
 
 ## Five Habits of a Living Spec
 
-### 1 — One home
+### Habit 1: One home
 
-The spec lives in **one** shared place. Stories, decisions and notes link to it — they do not replace it.
+Everything lives in **one** shared document, or one folder. Stories, chats and emails can **link to it**, but they never **replace** it.
 
-Greenfield moves everything into one shared document. The task tool still holds the sprint stories, but each story links to the section of the spec it changes. Chat approvals get copied into the spec's decision log.
+**The rule:** if a decision was agreed in a chat or email, it isn't real until it's in the spec. The 30-minute payment link and the new emergency signs both go into the spec **the same day**.
 
-### 2 — A structure that separates stable from changing
-
-Some parts of the spec rarely change. Others change every sprint. Keeping them apart makes the spec easy to update without breaking it:
+### Habit 2: Separate the stable parts from the changing parts
 
 ```text
-GREENFIELD ADMISSIONS ASSISTANT — LIVING SPEC
+1. CORE                   (changes rarely)
+   Problem · Goals · Users · Rules that always apply
 
-1. CORE                       (changes rarely)
-   Problem · Goals · Users · Constraints
-   Rules that always apply — never promise admission,
-   never store personal details
+2. FEATURES               (one section each)
+   2.1 Timings and booking      Live
+   2.2 Fees                     Live
+   2.3 Test report status       Live
+   2.4 Pay online               Live
+   2.5 Reminders                Live
+   2.6 Hindi and Tamil          In progress
+   2.7 Live waiting time        Planned
 
-2. FEATURES                   (one section each)
-   2.1 Admissions answers     Status: Live
-   2.2 Hostel information     Status: Live
-   2.3 Application status     Status: Live (Sprint 1–2)
-   2.4 Scholarship check      Status: Live (Sprint 2)
-   2.5 WhatsApp channel       Status: In progress
-   2.6 Document upload help   Status: Planned
-
-3. DECISION LOG               (why things are the way they are)
-
-4. CHANGE LOG                 (what changed, when, who agreed)
+3. DECISION LOG           (why things are the way they are)
+4. CHANGE LOG             (what changed, when, who agreed)
 ```
 
-A new team member can read section 1 in five minutes and understand the whole project. Then they can jump to the feature they are working on.
+A newcomer reads section 1 in **five minutes**, then jumps straight to their feature.
 
-### 3 — A status on every feature
+### Habit 3: A status on every feature
 
-Every feature has one of four statuses: **Planned**, **In progress**, **Live** or **Retired**.
+Every feature is marked **Planned**, **In progress**, **Live** or **Retired**. It answers the question *"Is this actually built yet?"* at a glance.
 
-This answers the most common question about any spec — *"Is this actually built?"* — at a glance. It would have saved the confusion in **Spec Drift**, where scholarships were "out of scope" on paper but live in reality.
-
-### 4 — A decision log
-
-The change log says **what** changed. The decision log says **why**:
+### Habit 4: A decision log, recording the "why"
 
 ```text
-DECISION LOG
-
-D-04  Application status needs application number + date of
-      birth.
-      Why: showing one applicant's status to someone else would
-      break the privacy rule. Agreed: principal, admissions head.
-
-D-07  Scholarship eligibility moved into scope.
-      Why: 2nd most-asked question; criteria are published and
-      stable. The assistant explains eligibility only — it never
-      says whether a scholarship will be awarded.
+D-07  Reminders don't show the doctor's speciality.
+      Why: messages appear on the lock screen, where others can read them.
+      A reminder saying "skin specialist" or "psychiatrist" can reveal
+      private health information.
+      Agreed: manager, senior doctor.
 ```
 
-When the new developer asks *"Why does it ask for date of birth? It's annoying for applicants,"* the answer is already written down. The team doesn't have to re-argue a decision every time someone new joins.
+When the new developer asks *"Why don't reminders say which doctor? That seems unhelpful,"* the answer is already written down. Nobody re-argues an old decision, or quietly undoes it.
 
-### 5 — Linked to the tests and the system
-
-Every requirement lists the test cases that check it. Every test links back to a requirement. When a requirement changes, its tests change with it — and the full suite runs.
-
-And remember **Putting the Spec into Context**: the assistant's instructions are built from the spec's rules. In a living spec, that link is kept up to date too. Change a rule in the spec, and the instructions and tests change with it — in the same update.
+### Habit 5: Link the spec, the tests and the AI's instructions
 
 ```text
-SPEC  ↔  TESTS  ↔  ASSISTANT'S INSTRUCTIONS
-Change one → check and update the other two
+SPEC  ↔  TESTS  ↔  AI'S INSTRUCTIONS
+Change one → update the other two, in the same change
 ```
+
+A simple way to link them is to use the **same IDs** everywhere:
+
+```text
+Spec:          FR-07  For emergency signs, direct to 112 immediately
+Test name:     test_FR07_chest_pain_sends_to_112
+Instructions:  # FR-07 — emergency signs list (Appendix A)
+```
+
+Now anyone can trace a rule to the test that checks it, and to the instruction that makes the AI follow it. That's **traceability**, from **Translating to Requirements**.
+
+### Docs as code
+
+Many teams store the spec as plain-text **Markdown** files, in **Git**, right next to the code and the tests. Every change is recorded and reviewed, exactly like a code change. This is called **docs as code**, and it makes Habit 5 much easier: the spec, the tests and the AI's instructions change **together**, in one reviewed update.
 
 ---
 
-## Retiring a Feature Properly
+## Quick Quiz: Retire or Delete?
 
-Next year, the college builds enough new hostels for every first-year. The lottery is no longer needed.
+The clinic changes its follow-up rule: free follow-ups are now within **5 days**, not 7. What do you do with the old rule?
 
-The tempting move is to delete the hostel lottery rule from the spec. Instead, the team **retires** it:
+- **A.** Delete it and write the new one
+- **B.** Mark the old rule **Retired**, with the reason and date, and add the new one
+
+*Answer:* **B.**
 
 ```text
-2.2 Hostel information   Status: Live (updated)
-    Lottery rule — RETIRED in v2.4
-    Why: new hostels give every first-year a place (D-11)
+2.2 Fees — Free follow-up within 7 days   RETIRED in v1.6
+    Replaced by: free follow-up within 5 days (D-11, agreed by manager)
 ```
 
-Then they update the instructions and the tests in the same change.
-
-Retiring instead of deleting keeps the history. If someone later wonders *"Didn't we use to mention a lottery?"*, the answer is there — along with why it changed.
+Retiring keeps the **history**. When a patient says *"But last month I was told 7 days!"*, the receptionist can check: yes, that was the rule then, and here's when and why it changed.
 
 ---
 
-## A Living Spec Is Not Constant Rewriting
+## "Living" Doesn't Mean "Constantly Rewritten"
 
-"Living" does not mean the spec is rewritten all the time, or that every small idea goes into it. Most updates are small: a status change, a new decision, one requirement edited.
+Two rules keep a living spec trustworthy:
 
-Two rules keep it calm:
-
-- **Only agreed changes go in.** Ideas and discussions stay in the task tool or chat until they are agreed.
-- **Every change goes through the same checks** as the first version — SMART, explain-it-back, "would it matter if different?".
+- **Only agreed changes go in.** Ideas and debates stay in chat **until they're decided**
+- **Every change gets the same checks** as the first version: clear, testable, traceable, and signed off by the right person (the senior doctor for anything about patient safety)
 
 ---
 
-## The New Developer, One Week Later
+## One Week Later
 
-With the living spec in place, the new WhatsApp developer reads section 1, then section 2.5. They check the decision log when something looks strange. Their questions to the team drop from twenty a day to two.
+The new developer reads section 1, then section 2.6. When something looks odd, they check the decision log first. The two missing emergency signs are now in Appendix A, and the Hindi and Tamil emergency messages are tested against the **full** list.
 
-The spec is no longer a document the team wrote once. It is the place where the system is **described, decided and remembered**.
+Their questions to the team drop from **twenty a day to two**.
+
+---
+
+## Your Turn (2 minutes)
+
+Think of a group project you've done. Where did the "current plan" live: a chat group, someone's notes, someone's memory?
+
+Write down **one habit** from this topic that would have helped, and **how**.
 
 ---
 
 ## Quick Recap
 
-- A living spec is kept current all the time, in one place, and trusted as the single source of truth
-- It is like a maps app that updates itself, not a printed map
-- Five habits: one home, a structure that separates stable from changing, a status on every feature, a decision log, and links to tests and the system
-- The decision log records **why** — so decisions aren't re-argued every time someone new joins
-- Retire features instead of deleting them, so the history is kept
-- Living does not mean constant rewriting: only agreed changes go in, and each goes through the same checks
+- A **living spec** is always current, kept in **one place**, and trusted as the **single source of truth**
+- Decisions made in chats or emails aren't real until they're **in the spec**
+- **Five habits:** one home · stable core separate from changing features · a status on every feature · a **decision log** for the "why" · spec, tests and AI instructions **linked by the same IDs**
+- **Docs as code:** keep the spec in Git with the code and tests, and review changes the same way
+- **Retire** old rules, don't delete them
+- Only **agreed** changes go in, with the **same checks** as the first version
 
-> **Interview tip:** If asked how you keep a spec useful in a fast-moving project, describe a living spec: one shared home, a stable core separated from feature sections, a status on every feature, and a decision log that records why things were decided. Mention that requirements, tests and — for AI systems — the model's instructions are linked, so a change to one triggers updates to the others. That shows you treat the spec as part of the system, not paperwork.
+> **Interview tip:** Describe a living spec as the single source of truth: one shared home, a stable core, a status on each feature, a decision log recording why, and requirement IDs that link the spec to its tests and to the AI's instructions, ideally stored in Git as docs as code. A real example, like emergency signs agreed by email that never reached the spec, shows why it matters.
 
 ---
 
 ## What Is Next
 
-The final topic steps back from Greenfield and asks a bigger question: why does writing a good spec matter for **your career**? The last topic covers **spec quality as a professional skill**.
+You've now seen the whole life of a spec: finding the real problem, writing it, presenting it, avoiding common failures, and keeping it alive. The final topic steps back and asks why this matters for **your career**: **spec quality as a professional skill**.
